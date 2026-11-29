@@ -278,7 +278,153 @@ function initLoginTermsGuard() {
     });
 }
 
+function initAdminSkeleton() {
+    const contentEl = document.querySelector('[data-admin-content]');
+    const skeletonEl = document.querySelector('[data-admin-skeleton]');
+    if (!contentEl || !skeletonEl || contentEl.dataset.skeletonBound === 'true') {
+        return;
+    }
+    contentEl.dataset.skeletonBound = 'true';
+
+    const prefersReducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    );
+    let safetyTimer = null;
+
+    const resolveVariantFromPath = (pathname) => {
+        const normalized = pathname.replace(/\/+$/, '') || '/';
+        return normalized === '/admin' ? 'dashboard' : 'module';
+    };
+
+    const hideSkeleton = (animate = true) => {
+        if (safetyTimer) {
+            clearTimeout(safetyTimer);
+            safetyTimer = null;
+        }
+        contentEl.classList.remove('is-loading');
+        contentEl.setAttribute('aria-busy', 'false');
+        skeletonEl.setAttribute('aria-hidden', 'true');
+
+        if (animate && !prefersReducedMotion) {
+            contentEl.classList.add('is-revealing');
+            setTimeout(() => {
+                contentEl.classList.remove('is-revealing');
+            }, 260);
+        } else {
+            contentEl.classList.remove('is-revealing');
+        }
+    };
+
+    const showSkeleton = (variant) => {
+        if (variant) {
+            skeletonEl.dataset.skeletonVariant = variant;
+        }
+        contentEl.classList.remove('is-revealing');
+        contentEl.classList.add('is-loading');
+        contentEl.setAttribute('aria-busy', 'true');
+        skeletonEl.setAttribute('aria-hidden', 'false');
+
+        if (safetyTimer) {
+            clearTimeout(safetyTimer);
+        }
+        safetyTimer = setTimeout(() => {
+            hideSkeleton(false);
+        }, 8000);
+    };
+
+    if (contentEl.classList.contains('is-loading')) {
+        if (prefersReducedMotion) {
+            hideSkeleton(false);
+        } else {
+            requestAnimationFrame(() => {
+                setTimeout(() => hideSkeleton(true), 220);
+            });
+        }
+    }
+
+    document.addEventListener('click', (event) => {
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
+        const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+        if (
+            !link ||
+            link.hasAttribute('download') ||
+            link.hasAttribute('data-no-skeleton') ||
+            link.hasAttribute('data-bs-toggle') ||
+            (link.target && link.target !== '_self')
+        ) {
+            return;
+        }
+
+        const rawHref = link.getAttribute('href');
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+            return;
+        }
+
+        let targetUrl;
+        try {
+            targetUrl = new URL(link.href, window.location.href);
+        } catch {
+            return;
+        }
+
+        if (targetUrl.origin !== window.location.origin) {
+            return;
+        }
+
+        if (!targetUrl.pathname.startsWith('/admin')) {
+            return;
+        }
+
+        if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) {
+            return;
+        }
+
+        showSkeleton(resolveVariantFromPath(targetUrl.pathname));
+    });
+
+    document.addEventListener('submit', (event) => {
+        if (event.defaultPrevented) {
+            return;
+        }
+
+        const form = event.target instanceof HTMLFormElement ? event.target : null;
+        if (
+            !form ||
+            !contentEl.contains(form) ||
+            form.hasAttribute('data-no-skeleton') ||
+            (form.target && form.target !== '_self')
+        ) {
+            return;
+        }
+
+        const actionUrl = form.getAttribute('action') || window.location.pathname;
+        let pathname = window.location.pathname;
+        try {
+            pathname = new URL(actionUrl, window.location.href).pathname;
+        } catch {
+            pathname = window.location.pathname;
+        }
+
+        showSkeleton(resolveVariantFromPath(pathname));
+    });
+
+    window.addEventListener('pageshow', () => {
+        hideSkeleton(false);
+    });
+}
+
 function initAdminUI() {
+    initAdminSkeleton();
     initPasswordToggles();
     initSidebarToggleEffect();
     initAdminLanguageToggle();

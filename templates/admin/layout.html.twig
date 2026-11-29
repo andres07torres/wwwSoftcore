@@ -376,16 +376,31 @@
             </div>
         </header>
 
-        <main class="sc-admin-content">
-            {% for label, messages in app.flashes %}
-                {% for message in messages %}
-                    <div class="alert alert-{{ label == 'error' ? 'danger' : label }} sc-admin-alert mb-4" role="alert">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endfor %}
+        <main class="sc-admin-content" data-admin-content>
+            <script>
+                (function () {
+                    var el = document.currentScript && document.currentScript.parentElement;
+                    if (!el) return;
+                    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        el.classList.add('is-loading');
+                        el.setAttribute('aria-busy', 'true');
+                    }
+                })();
+            </script>
 
-            {% block admin_content %}{% endblock %}
+            {% include 'admin/skeleton.html.twig' %}
+
+            <div class="sc-admin-content-inner" data-admin-content-inner>
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ label == 'error' ? 'danger' : label }} sc-admin-alert mb-4" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block admin_content %}{% endblock %}
+            </div>
         </main>
     </div>
 </div>
