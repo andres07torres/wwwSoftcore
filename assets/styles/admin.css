@@ -889,6 +889,22 @@ select.form-select.sc-form-control {
     border-color: var(--sc-border);
 }
 
+.sc-btn-primary.btn-sm,
+.sc-btn-outline.btn-sm,
+.sc-btn-danger-soft.btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    line-height: 1.25;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+}
+
+.sc-admin-table tbody td .btn-sm {
+    min-width: 82px;
+}
+
 .sc-role-badge {
     display: inline-block;
     padding: 0.2rem 0.6rem;
