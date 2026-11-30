@@ -1869,10 +1869,34 @@ body {
 
 /* Notificaciones flash dentro de la tarjeta del formulario */
 .services-form-card .alert {
-    padding: 0.75rem 1rem !important;
-    border-radius: 0.75rem !important;
+    width: fit-content !important;
+    max-width: 92% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0.65rem 1.4rem !important;
+    border-radius: 50rem !important;
     font-size: 0.92rem !important;
-    line-height: 1.45;
+    line-height: 1.4 !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.06) !important;
+}
+
+.services-form-card .alert-danger {
+    background-color: #FDE8E8 !important;
+    color: #9B1C1C !important;
+}
+
+.services-form-card .alert-danger svg {
+    color: #E02424 !important;
+}
+
+.services-form-card .alert-success {
+    background-color: #DEF7EC !important;
+    color: #03543F !important;
+}
+
+.services-form-card .alert-success svg {
+    color: #0E9F6E !important;
 }
 
 @media (max-width: 767.98px) {

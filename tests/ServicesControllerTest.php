@@ -9,7 +9,7 @@ final class ServicesControllerTest extends WebTestCase
     public function testServicesPageLoadsSuccessfully(): void
     {
         $client = static::createClient();
-        $crawler = $client->request('GET', '/services');
+        $crawler = $client->request('GET', '/servicios');
 
         $this->assertResponseIsSuccessful();
 
@@ -71,7 +71,7 @@ final class ServicesControllerTest extends WebTestCase
     public function testServicesContactFormSubmission(): void
     {
         $client = static::createClient();
-        $client->request('POST', '/services', [
+        $client->request('POST', '/servicios', [
             'name' => 'Carlos Torres',
             'email' => 'carlos@empresa.com',
             'company' => 'Tech Corp',
@@ -79,7 +79,7 @@ final class ServicesControllerTest extends WebTestCase
             'message' => 'Necesitamos migrar nuestra arquitectura a Kubernetes y optimizar pipelines CI/CD.'
         ]);
 
-        $this->assertResponseRedirects('/services#formulario-contacto');
+        $this->assertResponseRedirects('/servicios#formulario-contacto');
         $client->followRedirect();
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('.alert-success');
