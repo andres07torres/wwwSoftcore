@@ -6,15 +6,18 @@
         <title>{% block title %}SoftCorec - Arquitectura de Software & Cloud Solutions{% endblock %}</title>
         <meta name="description" content="{% block meta_description %}SoftCorec: arquitectura de software a medida, ingeniería cloud, desarrollo web y móvil de alto rendimiento para acelerar el crecimiento de tu empresa.{% endblock %}">
         <meta name="robots" content="index, follow">
-        <link rel="canonical" href="{{ app.request.schemeAndHttpHost ~ app.request.pathInfo }}">
+        {% set canonical_host = app.request.host in ['softcorec.com', 'www.softcorec.com'] ? 'https://softcorec.com' : app.request.schemeAndHttpHost %}
+        {% set canonical_path = app.request.pathInfo == '/' ? '/' : app.request.pathInfo|trim('/', 'right') %}
+        {% set canonical_url = canonical_host ~ canonical_path %}
+        <link rel="canonical" href="{{ canonical_url }}">
 
         <!-- Open Graph / WhatsApp / Redes Sociales -->
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="SoftCorec">
-        <meta property="og:url" content="{{ app.request.schemeAndHttpHost ~ app.request.pathInfo }}">
+        <meta property="og:url" content="{{ canonical_url }}">
         <meta property="og:title" content="{{ block('title') }}">
         <meta property="og:description" content="{{ block('meta_description') }}">
-        <meta property="og:image" content="{% block og_image %}{{ absolute_url(asset('favicons/android-chrome-512.png')) }}{% endblock %}">
+        <meta property="og:image" content="{% block og_image %}{{ canonical_host ~ asset('favicons/android-chrome-512.png') }}{% endblock %}">
         <meta property="og:image:type" content="image/png">
         <meta property="og:image:width" content="512">
         <meta property="og:image:height" content="512">
@@ -37,6 +40,14 @@
         <link rel="manifest" href="{{ asset('favicons/site.webmanifest') }}">
 
         <!-- Datos Estructurados (Google Site Name & Organization) -->
+        {% set seo_social = site_social_links() %}
+        {% set seo_same_as = [] %}
+        {% if seo_social.instagramActive and seo_social.instagramUrl|trim('/', 'right') != 'https://instagram.com' %}
+            {% set seo_same_as = seo_same_as|merge([seo_social.instagramUrl]) %}
+        {% endif %}
+        {% if seo_social.facebookActive and seo_social.facebookUrl|trim('/', 'right') != 'https://facebook.com' %}
+            {% set seo_same_as = seo_same_as|merge([seo_social.facebookUrl]) %}
+        {% endif %}
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -48,6 +59,9 @@
                     "name": "SoftCorec",
                     "alternateName": ["softcorec", "Softcorec", "SoftCorec Ecuador", "softcorec.com"],
                     "description": "Arquitectura de software a medida, ingeniería cloud y desarrollo web y móvil de alto rendimiento.",
+                    "publisher": {
+                        "@id": "https://softcorec.com/#organization"
+                    },
                     "inLanguage": "es"
                 },
                 {
@@ -61,7 +75,18 @@
                         "url": "https://softcorec.com/favicons/android-chrome-512.png",
                         "width": 512,
                         "height": 512
-                    }
+                    },
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Machala",
+                        "addressRegion": "El Oro",
+                        "addressCountry": "EC"
+                    },
+                    "areaServed": {
+                        "@type": "Country",
+                        "name": "Ecuador"
+                    }{% if seo_same_as is not empty %},
+                    "sameAs": {{ seo_same_as|json_encode|raw }}{% endif %}
                 }
             ]
         }
