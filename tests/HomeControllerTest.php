@@ -59,5 +59,12 @@ final class HomeControllerTest extends WebTestCase
         $this->assertSelectorExists('.footer-logo');
         $this->assertSelectorExists('.footer-bottom');
         $this->assertSelectorTextContains('.footer-bottom', 'SoftCorec');
+        $this->assertSelectorExists('.footer-cookie-trigger');
+
+        // 7. Ventana emergente de aceptación de cookies
+        $this->assertSelectorExists('#cookieConsentBanner.cookie-consent-popup[data-controller="cookie-consent"]');
+        $this->assertSelectorTextContains('#cookieConsentTitle', 'Usamos cookies para mejorar tu experiencia');
+        $this->assertSelectorExists('.cookie-btn-accept[data-action="click->cookie-consent#accept"]');
+        $this->assertSelectorExists('.cookie-btn-essential[data-action="click->cookie-consent#reject"]');
     }
 }

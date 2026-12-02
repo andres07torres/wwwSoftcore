@@ -2744,5 +2744,213 @@ body {
     }
 }
 
+/* --------------------------------------------------------------------------
+   Ventana Emergente de Aceptación de Cookies (Cookie Consent Popup)
+   -------------------------------------------------------------------------- */
+.footer-cookie-trigger {
+    font-size: inherit;
+    line-height: inherit;
+    vertical-align: baseline;
+    transition: color 0.2s ease;
+}
+
+.footer-cookie-trigger:hover,
+.footer-cookie-trigger:focus-visible {
+    color: var(--sc-navy) !important;
+    text-decoration: underline !important;
+}
+
+.cookie-consent-popup {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 1080;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(8, 32, 70, 0.1);
+    box-shadow: 0 -10px 30px -10px rgba(8, 32, 70, 0.16);
+    font-family: var(--sc-font-family);
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+        opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cookie-consent-popup.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cookie-consent-accent {
+    height: 4px;
+    width: 100%;
+    background: var(--sc-gradient-brand);
+}
+
+.cookie-consent-body {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+}
+
+.cookie-consent-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.cookie-consent-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(10, 87, 255, 0.08);
+    color: var(--sc-blue);
+    margin-top: 0.1rem;
+}
+
+.cookie-consent-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.cookie-consent-content {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.cookie-consent-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-bottom: 0.45rem;
+}
+
+.cookie-consent-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sc-orange);
+}
+
+.cookie-consent-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sc-navy);
+}
+
+.cookie-consent-text {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--sc-text-nav);
+}
+
+.cookie-consent-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.cookie-btn-accept,
+.cookie-btn-essential {
+    flex: 1 1 0;
+    padding: 0.78rem 1.35rem;
+    border-radius: 0.65rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition: var(--sc-transition);
+}
+
+.cookie-btn-accept {
+    background-color: var(--sc-navy);
+    border: 1px solid var(--sc-navy);
+    color: #ffffff;
+}
+
+.cookie-btn-accept:hover,
+.cookie-btn-accept:focus-visible {
+    background-color: var(--sc-blue);
+    border-color: var(--sc-blue);
+    color: #ffffff;
+    box-shadow: 0 6px 14px -4px rgba(10, 87, 255, 0.45);
+}
+
+.cookie-btn-essential {
+    background-color: #ffffff;
+    border: 1px solid var(--sc-border-gray);
+    color: var(--sc-navy);
+}
+
+.cookie-btn-essential:hover,
+.cookie-btn-essential:focus-visible {
+    background-color: var(--sc-bg-light);
+    border-color: var(--sc-navy);
+    color: var(--sc-navy);
+}
+
+.cookie-btn-accept:focus-visible,
+.cookie-btn-essential:focus-visible {
+    outline: 2px solid var(--sc-blue);
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    .cookie-consent-body {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.75rem 2rem;
+        gap: 2rem;
+    }
+
+    .cookie-consent-info {
+        align-items: center;
+        gap: 1.15rem;
+    }
+
+    .cookie-consent-icon {
+        margin-top: 0;
+    }
+
+    .cookie-btn-accept,
+    .cookie-btn-essential {
+        flex: 0 0 auto;
+        padding: 0.82rem 1.5rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .cookie-consent-body {
+        padding: 2rem 2.5rem;
+        gap: 2.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cookie-consent-popup {
+        transition: none;
+        transform: none;
+    }
+}
+
 
 

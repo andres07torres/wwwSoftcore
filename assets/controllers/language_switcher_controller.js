@@ -69,6 +69,14 @@ const translations = {
         'footer.serv_arch': 'Arquitectura de Software',
         'footer.privacy': 'Privacidad',
         'footer.terms': 'Términos',
+        'footer.cookies': 'Cookies',
+
+        // Ventana emergente de Cookies
+        'cookie.eyebrow': 'Privacidad & Cookies',
+        'cookie.title': 'Usamos cookies para mejorar tu experiencia',
+        'cookie.message': 'Utilizamos cookies esenciales y de rendimiento para garantizar el correcto funcionamiento del sitio, recordar tus preferencias de idioma y optimizar nuestros servicios.',
+        'cookie.accept': 'Aceptar todas',
+        'cookie.essential': 'Solo esenciales',
 
         // Quiénes Somos (About)
         'about.breadcrumb': 'Quiénes Somos',
@@ -411,6 +419,14 @@ const translations = {
         'footer.serv_arch': 'Software Architecture',
         'footer.privacy': 'Privacy',
         'footer.terms': 'Terms',
+        'footer.cookies': 'Cookies',
+
+        // Cookie Consent Popup
+        'cookie.eyebrow': 'Privacy & Cookies',
+        'cookie.title': 'We use cookies to enhance your experience',
+        'cookie.message': 'We use essential and performance cookies to keep the site running smoothly, remember your language preferences, and improve our services.',
+        'cookie.accept': 'Accept all',
+        'cookie.essential': 'Essential only',
 
         // Quiénes Somos (About)
         'about.breadcrumb': 'About Us',

@@ -318,10 +318,62 @@
                     <div class="d-flex gap-3">
                         <a href="#privacidad" class="text-muted text-decoration-none" data-i18n="footer.privacy">Privacidad</a>
                         <a href="#terminos" class="text-muted text-decoration-none" data-i18n="footer.terms">Términos</a>
+                        <button type="button" class="btn btn-link p-0 border-0 text-muted text-decoration-none small footer-cookie-trigger" onclick="window.dispatchEvent(new CustomEvent('softcorec:open-cookie-consent'))" data-i18n="footer.cookies">Cookies</button>
                     </div>
                 </div>
             </div>
         </footer>
+        {% endblock %}
+
+        {% block cookie_consent %}
+        <aside id="cookieConsentBanner"
+               class="cookie-consent-popup"
+               role="dialog"
+               aria-modal="false"
+               aria-live="polite"
+               aria-hidden="true"
+               aria-labelledby="cookieConsentTitle"
+               aria-describedby="cookieConsentDesc"
+               data-controller="cookie-consent"
+               hidden>
+            <div class="cookie-consent-accent" aria-hidden="true"></div>
+            <div class="cookie-consent-body" data-cookie-consent-target="dialog">
+                <div class="cookie-consent-info">
+                    <div class="cookie-consent-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z"/>
+                            <circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                            <circle cx="10.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/>
+                            <circle cx="15.5" cy="14" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div class="cookie-consent-content">
+                        <div class="cookie-consent-heading">
+                            <span class="cookie-consent-eyebrow" data-i18n="cookie.eyebrow">Privacidad &amp; Cookies</span>
+                            <h2 id="cookieConsentTitle" class="cookie-consent-title" data-i18n="cookie.title">Usamos cookies para mejorar tu experiencia</h2>
+                        </div>
+                        <p id="cookieConsentDesc" class="cookie-consent-text" data-i18n="cookie.message">
+                            Utilizamos cookies esenciales y de rendimiento para garantizar el correcto funcionamiento del sitio, recordar tus preferencias de idioma y optimizar nuestros servicios.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cookie-consent-actions">
+                    <button type="button"
+                            class="btn cookie-btn-accept"
+                            data-action="click->cookie-consent#accept"
+                            data-i18n="cookie.accept">
+                        Aceptar todas
+                    </button>
+                    <button type="button"
+                            class="btn cookie-btn-essential"
+                            data-action="click->cookie-consent#reject"
+                            data-i18n="cookie.essential">
+                        Solo esenciales
+                    </button>
+                </div>
+            </div>
+        </aside>
         {% endblock %}
 
         <script>
