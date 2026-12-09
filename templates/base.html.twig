@@ -42,10 +42,7 @@
 
         <!-- Datos Estructurados (Google Site Name, Organization & ProfessionalService) -->
         {% set seo_social = site_social_links() %}
-        {% set seo_same_as = [
-            'https://www.linkedin.com/company/softcorec',
-            'https://github.com/softcorec'
-        ] %}
+        {% set seo_same_as = [] %}
         {% if seo_social.instagramActive and seo_social.instagramUrl|trim('/', 'right') != 'https://instagram.com' %}
             {% set seo_same_as = seo_same_as|merge([seo_social.instagramUrl]) %}
         {% endif %}
@@ -75,6 +72,7 @@
                     "legalName": "SOFTCOREC S.A.S.",
                     "alternateName": ["softcorec", "Softcorec", "SoftCorec Ecuador"],
                     "url": "https://softcorec.com/",
+                    "telephone": "+593-98-096-9553",
                     "logo": {
                         "@type": "ImageObject",
                         "url": "https://softcorec.com/favicons/android-chrome-512.png",
@@ -89,6 +87,7 @@
                     },
                     "contactPoint": {
                         "@type": "ContactPoint",
+                        "telephone": "+593-98-096-9553",
                         "contactType": "sales",
                         "url": "https://softcorec.com/servicios#formulario-contacto",
                         "availableLanguage": ["Spanish", "English"],
@@ -115,14 +114,15 @@
                             "@type": "Place",
                             "name": "Latinoamérica"
                         }
-                    ],
-                    "sameAs": {{ seo_same_as|json_encode|raw }}
+                    ]{% if seo_same_as is not empty %},
+                    "sameAs": {{ seo_same_as|json_encode|raw }}{% endif %}
                 },
                 {
                     "@type": "ProfessionalService",
                     "@id": "https://softcorec.com/#professional-service",
                     "name": "SOFTCOREC S.A.S. — Desarrollo de Software a Medida & Cloud",
                     "url": "https://softcorec.com/",
+                    "telephone": "+593-98-096-9553",
                     "image": "https://softcorec.com/images/preview.webp",
                     "description": "Empresa de software en Ecuador (Machala, Guayaquil, Quito) especializada en desarrollo de software a medida, aplicaciones web y móviles, arquitectura Cloud & DevOps y consultoría TI para Latinoamérica.",
                     "parentOrganization": {
@@ -149,8 +149,8 @@
                         "Desarrollo web y móvil",
                         "Arquitectura Cloud y DevOps",
                         "Consultoría y auditoría TI"
-                    ],
-                    "sameAs": {{ seo_same_as|json_encode|raw }}
+                    ]{% if seo_same_as is not empty %},
+                    "sameAs": {{ seo_same_as|json_encode|raw }}{% endif %}
                 }
             ]
         }
