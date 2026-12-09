@@ -36,12 +36,11 @@ final class ServicesControllerTest extends WebTestCase
         $this->assertSelectorTextContains('#databases', 'Bases de Datos & Rendimiento');
         $this->assertSelectorTextContains('#seguridad', 'Ciberseguridad & Hardening');
 
-        // 3.5. Carrusel continuo de Proyectos Realizados (configurable)
+        // 3.5. Vitrina de Proyectos Realizados sin duplicación en el DOM (SEO)
         $this->assertSelectorExists('#proyectos');
-        $this->assertSelectorExists('.projects-marquee-wrapper');
-        $this->assertSelectorExists('.projects-marquee-track');
-        $this->assertSelectorCount(2, '.projects-marquee-group');
-        $this->assertSelectorCount(8, '.project-slide');
+        $this->assertSelectorExists('.projects-grid');
+        $this->assertSelectorNotExists('.projects-marquee-group');
+        $this->assertSelectorCount(4, '.project-slide');
 
         // 4. Proceso de Trabajo (4 pasos)
         $this->assertSelectorExists('#metodologia-servicio');

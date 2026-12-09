@@ -3,27 +3,28 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}SoftCorec - Arquitectura de Software & Cloud Solutions{% endblock %}</title>
-        <meta name="description" content="{% block meta_description %}SoftCorec: arquitectura de software a medida, ingeniería cloud, desarrollo web y móvil de alto rendimiento para acelerar el crecimiento de tu empresa.{% endblock %}">
+        <title>{% block title %}SoftCorec - Desarrollo de Software a Medida & Cloud en Ecuador{% endblock %}</title>
+        <meta name="description" content="{% block meta_description %}SoftCorec: empresa de desarrollo de software a medida en Ecuador (Machala, Guayaquil, Quito) y consultoría cloud para Latinoamérica. Ingeniería web, móvil y DevOps.{% endblock %}">
         <meta name="robots" content="index, follow">
         {% set canonical_host = app.request.host in ['softcorec.com', 'www.softcorec.com'] ? 'https://softcorec.com' : app.request.schemeAndHttpHost %}
         {% set canonical_path = app.request.pathInfo == '/' ? '/' : app.request.pathInfo|trim('/', 'right') %}
         {% set canonical_url = canonical_host ~ canonical_path %}
         <link rel="canonical" href="{{ canonical_url }}">
 
-        <!-- Open Graph / WhatsApp / Redes Sociales -->
-        <meta property="og:type" content="website">
+        <!-- Open Graph / WhatsApp / LinkedIn / Redes Sociales -->
+        <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+        <meta property="og:locale" content="es_EC">
         <meta property="og:site_name" content="SoftCorec">
         <meta property="og:url" content="{{ canonical_url }}">
         <meta property="og:title" content="{{ block('title') }}">
         <meta property="og:description" content="{{ block('meta_description') }}">
-        <meta property="og:image" content="{% block og_image %}{{ canonical_host ~ asset('favicons/android-chrome-512.png') }}{% endblock %}">
-        <meta property="og:image:type" content="image/png">
-        <meta property="og:image:width" content="512">
-        <meta property="og:image:height" content="512">
+        <meta property="og:image" content="{% block og_image %}{{ canonical_host ~ asset('images/preview.webp') }}{% endblock %}">
+        <meta property="og:image:type" content="{% block og_image_type %}image/webp{% endblock %}">
+        <meta property="og:image:width" content="{% block og_image_width %}1200{% endblock %}">
+        <meta property="og:image:height" content="{% block og_image_height %}630{% endblock %}">
 
         <!-- Twitter / X Card -->
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="{{ block('title') }}">
         <meta name="twitter:description" content="{{ block('meta_description') }}">
         <meta name="twitter:image" content="{{ block('og_image') }}">
@@ -39,9 +40,12 @@
         <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicons/apple-touch-icon.png') }}">
         <link rel="manifest" href="{{ asset('favicons/site.webmanifest') }}">
 
-        <!-- Datos Estructurados (Google Site Name & Organization) -->
+        <!-- Datos Estructurados (Google Site Name, Organization & ProfessionalService) -->
         {% set seo_social = site_social_links() %}
-        {% set seo_same_as = [] %}
+        {% set seo_same_as = [
+            'https://www.linkedin.com/company/softcorec',
+            'https://github.com/softcorec'
+        ] %}
         {% if seo_social.instagramActive and seo_social.instagramUrl|trim('/', 'right') != 'https://instagram.com' %}
             {% set seo_same_as = seo_same_as|merge([seo_social.instagramUrl]) %}
         {% endif %}
@@ -57,8 +61,8 @@
                     "@id": "https://softcorec.com/#website",
                     "url": "https://softcorec.com/",
                     "name": "SoftCorec",
-                    "alternateName": ["softcorec", "Softcorec", "SoftCorec Ecuador", "softcorec.com"],
-                    "description": "Arquitectura de software a medida, ingeniería cloud y desarrollo web y móvil de alto rendimiento.",
+                    "alternateName": ["softcorec", "Softcorec", "SoftCorec Ecuador", "SOFTCOREC S.A.S.", "softcorec.com"],
+                    "description": "Desarrollo de software a medida en Ecuador, ingeniería cloud, DevOps y desarrollo web y móvil para empresas en Latinoamérica.",
                     "publisher": {
                         "@id": "https://softcorec.com/#organization"
                     },
@@ -68,6 +72,7 @@
                     "@type": "Organization",
                     "@id": "https://softcorec.com/#organization",
                     "name": "SoftCorec",
+                    "legalName": "SOFTCOREC S.A.S.",
                     "alternateName": ["softcorec", "Softcorec", "SoftCorec Ecuador"],
                     "url": "https://softcorec.com/",
                     "logo": {
@@ -82,15 +87,75 @@
                         "addressRegion": "El Oro",
                         "addressCountry": "EC"
                     },
-                    "areaServed": {
-                        "@type": "Country",
-                        "name": "Ecuador"
-                    }{% if seo_same_as is not empty %},
-                    "sameAs": {{ seo_same_as|json_encode|raw }}{% endif %}
+                    "contactPoint": {
+                        "@type": "ContactPoint",
+                        "contactType": "sales",
+                        "url": "https://softcorec.com/servicios#formulario-contacto",
+                        "availableLanguage": ["Spanish", "English"],
+                        "areaServed": ["EC", "CO", "PE", "CL", "MX", "LATAM"]
+                    },
+                    "areaServed": [
+                        {
+                            "@type": "Country",
+                            "name": "Ecuador"
+                        },
+                        {
+                            "@type": "City",
+                            "name": "Machala"
+                        },
+                        {
+                            "@type": "City",
+                            "name": "Guayaquil"
+                        },
+                        {
+                            "@type": "City",
+                            "name": "Quito"
+                        },
+                        {
+                            "@type": "Place",
+                            "name": "Latinoamérica"
+                        }
+                    ],
+                    "sameAs": {{ seo_same_as|json_encode|raw }}
+                },
+                {
+                    "@type": "ProfessionalService",
+                    "@id": "https://softcorec.com/#professional-service",
+                    "name": "SOFTCOREC S.A.S. — Desarrollo de Software a Medida & Cloud",
+                    "url": "https://softcorec.com/",
+                    "image": "https://softcorec.com/images/preview.webp",
+                    "description": "Empresa de software en Ecuador (Machala, Guayaquil, Quito) especializada en desarrollo de software a medida, aplicaciones web y móviles, arquitectura Cloud & DevOps y consultoría TI para Latinoamérica.",
+                    "parentOrganization": {
+                        "@id": "https://softcorec.com/#organization"
+                    },
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Machala",
+                        "addressRegion": "El Oro",
+                        "addressCountry": "EC"
+                    },
+                    "areaServed": [
+                        {
+                            "@type": "Country",
+                            "name": "Ecuador"
+                        },
+                        {
+                            "@type": "Place",
+                            "name": "Latinoamérica"
+                        }
+                    ],
+                    "serviceType": [
+                        "Desarrollo de software a medida",
+                        "Desarrollo web y móvil",
+                        "Arquitectura Cloud y DevOps",
+                        "Consultoría y auditoría TI"
+                    ],
+                    "sameAs": {{ seo_same_as|json_encode|raw }}
                 }
             ]
         }
         </script>
+        {% block structured_data %}{% endblock %}
         
         <!-- Preconexión y carga no bloqueante de Google Fonts (Montserrat) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,7 +227,7 @@
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link {% if app.request.attributes.get('_route') in ['app_services', 'app_services_es'] %}active{% endif %}" {% if app.request.attributes.get('_route') in ['app_services', 'app_services_es'] %}aria-current="page"{% endif %} href="{{ path('app_services') }}">
+                                    <a class="nav-link {% if app.request.attributes.get('_route') in ['app_services', 'app_services_es', 'app_service_detail', 'app_case_studies', 'app_case_study_detail'] %}active{% endif %}" {% if app.request.attributes.get('_route') in ['app_services', 'app_services_es', 'app_service_detail', 'app_case_studies', 'app_case_study_detail'] %}aria-current="page"{% endif %} href="{{ path('app_services') }}">
                                         <span class="nav-link-title" data-i18n="nav.servicios">Servicios</span>
                                     </a>
                                 </li>
@@ -174,6 +239,11 @@
                                 <li class="nav-item">
                                     <a class="nav-link {% if app.request.attributes.get('_route') in ['app_technology', 'app_technology_es'] %}active{% endif %}" {% if app.request.attributes.get('_route') in ['app_technology', 'app_technology_es'] %}aria-current="page"{% endif %} href="{{ path('app_technology') }}">
                                         <span class="nav-link-title" data-i18n="nav.tecnologias">Tecnologías</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link {% if app.request.attributes.get('_route') in ['app_blog', 'app_blog_show'] %}active{% endif %}" {% if app.request.attributes.get('_route') in ['app_blog', 'app_blog_show'] %}aria-current="page"{% endif %} href="{{ path('app_blog') }}">
+                                        <span class="nav-link-title">Blog</span>
                                     </a>
                                 </li>
                             </ul>
@@ -254,8 +324,11 @@
                         <a class="d-inline-flex align-items-center mb-3 text-decoration-none" href="{{ path('app_home') }}">
                             <img src="{{ asset('assets/images/softcore-logo.svg', 'vite') }}" alt="SoftCorec" class="footer-logo" height="54">
                         </a>
-                        <p class="text-muted small footer-desc mb-3" data-i18n="footer.desc">
-                            Arquitectura de software de alto rendimiento, ingeniería cloud y desarrollo a medida para acelerar el crecimiento de tu empresa.
+                        <p class="text-muted small footer-desc mb-2" data-i18n="footer.desc">
+                            Empresa de desarrollo de software a medida en Ecuador y consultoría cloud para Latinoamérica.
+                        </p>
+                        <p class="text-muted extra-small mb-3">
+                            Machala · Guayaquil · Quito · Cobertura remota en toda Latinoamérica.
                         </p>
                     </div>
 
@@ -266,6 +339,8 @@
                             <li><a href="{{ path('app_home') }}" data-i18n="nav.inicio">Inicio</a></li>
                             <li><a href="{{ path('app_about') }}" data-i18n="nav.quienes_somos">Quiénes Somos</a></li>
                             <li><a href="{{ path('app_services') }}" data-i18n="nav.servicios">Servicios</a></li>
+                            <li><a href="{{ path('app_case_studies') }}">Casos de Éxito</a></li>
+                            <li><a href="{{ path('app_blog') }}">Blog</a></li>
                             <li><a href="{{ path('app_methodology') }}" data-i18n="nav.metodologia">Metodología</a></li>
                             <li><a href="{{ path('app_technology') }}" data-i18n="nav.tecnologias">Tecnologías</a></li>
                         </ul>
@@ -275,10 +350,10 @@
                     <div class="col-6 col-md-3">
                         <h4 class="footer-heading mb-3" data-i18n="footer.heading_services">Servicios</h4>
                         <ul class="list-unstyled footer-links mb-0">
-                            <li><a href="{{ path('app_services') }}#software" data-i18n="services.card1_title">Desarrollo Web & Móvil</a></li>
-                            <li><a href="{{ path('app_services') }}#cloud" data-i18n="services.card2_title">Cloud & DevOps</a></li>
-                            <li><a href="{{ path('app_services') }}#consultoria-it" data-i18n="services.card3_title">Consultoría & Auditoría IT</a></li>
-                            <li><a href="{{ path('app_services') }}#arquitectura" data-i18n="footer.serv_arch">Arquitectura de Software</a></li>
+                            <li><a href="{{ path('app_service_detail', {slug: 'desarrollo-software-a-medida'}) }}" data-i18n="footer.serv_arch">Desarrollo de Software a Medida</a></li>
+                            <li><a href="{{ path('app_service_detail', {slug: 'desarrollo-web-y-movil'}) }}" data-i18n="services.card1_title">Desarrollo Web &amp; Móvil</a></li>
+                            <li><a href="{{ path('app_service_detail', {slug: 'arquitectura-cloud-devops'}) }}" data-i18n="services.card2_title">Arquitectura Cloud &amp; DevOps</a></li>
+                            <li><a href="{{ path('app_service_detail', {slug: 'consultoria-auditoria-ti'}) }}" data-i18n="services.card3_title">Consultoría &amp; Auditoría TI</a></li>
                         </ul>
                     </div>
 
@@ -323,6 +398,42 @@
                 </div>
             </div>
         </footer>
+        {% endblock %}
+
+        {% block scroll_top %}
+        <button type="button"
+                id="scrollToTopBtn"
+                class="scroll-top-btn"
+                data-controller="scroll-top"
+                data-action="click->scroll-top#scrollToTop"
+                aria-label="Volver arriba"
+                aria-hidden="true"
+                tabindex="-1"
+                title="Volver arriba">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+            </svg>
+        </button>
+        {% endblock %}
+
+        {% block whatsapp_float %}
+        {% set float_social = site_social_links() %}
+        {% if float_social.whatsappActive %}
+            <a href="{{ float_social.whatsappUrl }}"
+               class="whatsapp-float"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escríbenos por WhatsApp"
+               title="Chatear por WhatsApp con SoftCorec">
+                <span class="whatsapp-float-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 00-3.48-8.413z"/>
+                    </svg>
+                </span>
+                <span class="whatsapp-float-label">WhatsApp</span>
+                <span class="whatsapp-float-status" aria-hidden="true"></span>
+            </a>
+        {% endif %}
         {% endblock %}
 
         {% block cookie_consent %}

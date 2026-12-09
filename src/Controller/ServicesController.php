@@ -7,6 +7,8 @@ use App\Repository\ServiceCatalogItemRepository;
 use App\Repository\ServiceProjectRepository;
 use App\Repository\ServicesPageConfigRepository;
 use App\Repository\ServiceWorkflowStepRepository;
+use App\Service\CaseStudyCatalog;
+use App\Service\ServiceLandingCatalog;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,6 +21,8 @@ final class ServicesController extends AbstractController
         private readonly ServiceCatalogItemRepository $catalogRepository,
         private readonly ServiceProjectRepository $projectRepository,
         private readonly ServiceWorkflowStepRepository $workflowRepository,
+        private readonly ServiceLandingCatalog $serviceLandingCatalog,
+        private readonly CaseStudyCatalog $caseStudyCatalog,
     ) {
     }
 
@@ -43,6 +47,8 @@ final class ServicesController extends AbstractController
             'services_config' => $this->pageConfigRepository->findCurrent(),
             'catalog_items' => $this->catalogRepository->findActiveOrdered(),
             'workflow_steps' => $this->workflowRepository->findActiveOrdered(),
+            'service_landings' => $this->serviceLandingCatalog->all(),
+            'case_studies' => $this->caseStudyCatalog->all(),
         ];
 
         if ([] !== $activeProjects) {
@@ -53,6 +59,31 @@ final class ServicesController extends AbstractController
         }
 
         return $this->render('services/index.html.twig', $params);
+    }
+
+    #[Route('/servicios/{slug}', name: 'app_service_detail', methods: ['GET'])]
+    public function detail(string $slug): Response
+    {
+        $service = $this->serviceLandingCatalog->findBySlug($slug);
+        if (null === $service) {
+            throw $this->createNotFoundException('Servicio no encontrado.');
+        }
+
+        $relatedCase = null;
+        if (!empty($service['relatedCaseSlug'])) {
+            $relatedCase = $this->caseStudyCatalog->findBySlug((string) $service['relatedCaseSlug']);
+        }
+
+        $otherServices = array_values(array_filter(
+            $this->serviceLandingCatalog->all(),
+            static fn (array $item): bool => $item['slug'] !== $slug
+        ));
+
+        return $this->render('services/detail.html.twig', [
+            'service' => $service,
+            'related_case' => $relatedCase,
+            'other_services' => $otherServices,
+        ]);
     }
 
     #[Route('/services', name: 'app_services_legacy', methods: ['GET'])]
