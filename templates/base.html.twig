@@ -391,7 +391,7 @@
                 <div class="footer-bottom border-top mt-4 pt-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-muted small">
                     <p class="mb-0">&copy; {{ "now"|date("Y") }} SoftCorec. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
                     <div class="d-flex gap-3">
-                        <a href="#privacidad" class="text-muted text-decoration-none" data-i18n="footer.privacy">Privacidad</a>
+                        <a href="{{ path('app_privacidad') }}" class="text-muted text-decoration-none" data-i18n="footer.privacy">Privacidad</a>
                         <a href="#terminos" class="text-muted text-decoration-none" data-i18n="footer.terms">Términos</a>
                         <button type="button" class="btn btn-link p-0 border-0 text-muted text-decoration-none small footer-cookie-trigger" onclick="window.dispatchEvent(new CustomEvent('softcorec:open-cookie-consent'))" data-i18n="footer.cookies">Cookies</button>
                     </div>

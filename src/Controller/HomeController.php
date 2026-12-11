@@ -36,4 +36,10 @@ final class HomeController extends AbstractController
             'methodology_steps' => $this->methodologyStepRepository->findActiveOrdered(),
         ]);
     }
+
+    #[Route('/privacidad', name: 'app_privacidad', methods: ['GET'])]
+    public function privacidad(): Response
+    {
+        return $this->render('legal/privacidad.html.twig');
+    }
 }

@@ -67,4 +67,16 @@ final class HomeControllerTest extends WebTestCase
         $this->assertSelectorExists('.cookie-btn-accept[data-action="click->cookie-consent#accept"]');
         $this->assertSelectorExists('.cookie-btn-essential[data-action="click->cookie-consent#reject"]');
     }
+
+    public function testPrivacyPolicyPageLoadsSuccessfully(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/privacidad');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1#privacy-policy-title', 'Política de Privacidad');
+        $this->assertSelectorTextContains('article', 'SoftCorec');
+        $this->assertSelectorTextContains('article', 'contenido técnico');
+        $this->assertSelectorExists('.footer-bottom a[href="/privacidad"]');
+    }
 }
