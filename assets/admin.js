@@ -3,6 +3,8 @@ import Offcanvas from 'bootstrap/js/dist/offcanvas';
 import 'bootstrap/js/dist/modal';
 import 'bootstrap/js/dist/collapse';
 import Dropdown from 'bootstrap/js/dist/dropdown';
+import Swal from 'sweetalert2';
+import 'sweetalert2/dist/sweetalert2.min.css';
 import './styles/admin.css';
 
 function initPasswordToggles() {
@@ -423,8 +425,65 @@ function initAdminSkeleton() {
     });
 }
 
+function initAdminFlashToasts() {
+    const container = document.querySelector('[data-admin-flashes]');
+    if (!container || container.dataset.flashesShown === 'true') {
+        return;
+    }
+    container.dataset.flashesShown = 'true';
+
+    const items = Array.from(container.querySelectorAll('[data-flash-message]'))
+        .map((el) => ({
+            type: (el.getAttribute('data-flash-type') || 'info').toLowerCase(),
+            message: (el.getAttribute('data-flash-message') || '').trim(),
+        }))
+        .filter((item) => item.message !== '');
+
+    if (items.length === 0) {
+        return;
+    }
+
+    const iconMap = {
+        success: 'success',
+        error: 'error',
+        danger: 'error',
+        warning: 'warning',
+        info: 'info',
+    };
+
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        showCloseButton: true,
+        timer: 4200,
+        timerProgressBar: true,
+        customClass: {
+            popup: 'sc-swal-toast',
+            title: 'sc-swal-toast-title',
+        },
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer);
+            toast.addEventListener('mouseleave', Swal.resumeTimer);
+        },
+    });
+
+    const contentEl = document.querySelector('[data-admin-content]');
+    const delay = contentEl && contentEl.classList.contains('is-loading') ? 260 : 0;
+
+    setTimeout(async () => {
+        for (const item of items) {
+            await Toast.fire({
+                icon: iconMap[item.type] || 'info',
+                title: item.message,
+            });
+        }
+    }, delay);
+}
+
 function initAdminUI() {
     initAdminSkeleton();
+    initAdminFlashToasts();
     initPasswordToggles();
     initSidebarToggleEffect();
     initAdminLanguageToggle();
