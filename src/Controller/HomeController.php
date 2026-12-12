@@ -42,4 +42,10 @@ final class HomeController extends AbstractController
     {
         return $this->render('legal/privacidad.html.twig');
     }
+
+    #[Route('/terminos', name: 'app_terminos', methods: ['GET'])]
+    public function terminos(): Response
+    {
+        return $this->render('legal/terminos.html.twig');
+    }
 }

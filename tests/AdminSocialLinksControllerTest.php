@@ -58,7 +58,7 @@ final class AdminSocialLinksControllerTest extends WebTestCase
             $client->request('GET', '/');
             self::assertResponseIsSuccessful();
             $html = (string) $client->getResponse()->getContent();
-            self::assertStringContainsString('https://wa.me/593999111222', $html);
+            self::assertStringContainsString('https://wa.me/593999111222?text=Hola%20SoftCorec%2C%20deseo%20una%20consultor%C3%ADa', $html);
             self::assertStringContainsString('https://instagram.com/softcorec_oficial', $html);
             self::assertStringNotContainsString('https://facebook.com/softcorec_oculto', $html);
         } finally {

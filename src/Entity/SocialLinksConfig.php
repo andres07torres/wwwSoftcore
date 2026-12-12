@@ -60,6 +60,22 @@ class SocialLinksConfig
         return $this->whatsappUrl;
     }
 
+    public function getWhatsappHref(string $defaultMessage = 'Hola SoftCorec, deseo una consultoría'): string
+    {
+        $base = rtrim(trim($this->whatsappUrl), '?&');
+        if ('' === $base) {
+            return 'https://wa.me/?text='.rawurlencode($defaultMessage);
+        }
+
+        if (str_contains($base, 'text=')) {
+            return $base;
+        }
+
+        $separator = str_contains($base, '?') ? '&' : '?';
+
+        return $base.$separator.'text='.rawurlencode($defaultMessage);
+    }
+
     public function setWhatsappUrl(string $whatsappUrl): static
     {
         $this->whatsappUrl = trim($whatsappUrl);

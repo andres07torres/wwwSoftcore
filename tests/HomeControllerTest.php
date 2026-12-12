@@ -79,4 +79,15 @@ final class HomeControllerTest extends WebTestCase
         $this->assertSelectorTextContains('article', 'contenido técnico');
         $this->assertSelectorExists('.footer-bottom a[href="/privacidad"]');
     }
+
+    public function testTermsPageLoadsSuccessfully(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/terminos');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1#terms-title', 'Términos y Condiciones');
+        $this->assertSelectorTextContains('article', 'SOFTCOREC S.A.S.');
+        $this->assertSelectorExists('.footer-bottom a[href="/terminos"]');
+    }
 }
