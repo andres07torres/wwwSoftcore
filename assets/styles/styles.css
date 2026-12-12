@@ -2113,13 +2113,13 @@ body {
         padding-bottom: 1.5rem !important;
     }
     .methodology-hero-title {
-        font-size: 1.65rem !important;
+        font-size: clamp(1.35rem, 5.8vw, 1.65rem) !important;
         line-height: 1.22 !important;
         margin-bottom: 0.75rem !important;
     }
     .methodology-hero-subtitle {
-        font-size: 0.92rem !important;
-        line-height: 1.5 !important;
+        font-size: 0.88rem !important;
+        line-height: 1.45 !important;
         margin-bottom: 1.25rem !important;
     }
     .methodology-hero-media {
@@ -2360,13 +2360,13 @@ body {
         padding-bottom: 1.5rem !important;
     }
     .technology-hero-title {
-        font-size: 1.65rem !important;
+        font-size: clamp(1.35rem, 5.8vw, 1.65rem) !important;
         line-height: 1.22 !important;
         margin-bottom: 0.75rem !important;
     }
     .technology-hero-subtitle {
-        font-size: 0.92rem !important;
-        line-height: 1.5 !important;
+        font-size: 0.88rem !important;
+        line-height: 1.45 !important;
         margin-bottom: 1.25rem !important;
     }
 }
@@ -2421,6 +2421,15 @@ body {
     background-color: rgba(255, 255, 255, 0.03);
     border-radius: 6px;
     padding-left: 0.25rem;
+}
+
+.seo-landing-hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--sc-navy) 0%, #082855 50%, #051a38 100%);
+    overflow: hidden;
+    min-height: clamp(500px, 65vh, 580px);
+    display: flex;
+    align-items: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -2515,6 +2524,18 @@ body {
     .services-hero-img {
         height: 180px !important;
     }
+
+    .seo-landing-hero .methodology-hero-title {
+        font-size: clamp(1.3rem, 5.2vw, 1.55rem) !important;
+        line-height: 1.22 !important;
+        margin-bottom: 0.65rem !important;
+    }
+
+    .seo-landing-hero .methodology-hero-subtitle {
+        font-size: 0.88rem !important;
+        line-height: 1.45 !important;
+        margin-bottom: 1rem !important;
+    }
 }
 
 /* Móvil ultra compacto (< 576px) */
@@ -2547,6 +2568,24 @@ body {
     .about-hero-img,
     .services-hero-img {
         height: 160px !important;
+    }
+
+    .seo-landing-hero .methodology-hero-title {
+        font-size: clamp(1.22rem, 5vw, 1.45rem) !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .seo-landing-hero .methodology-hero-subtitle {
+        font-size: 0.84rem !important;
+        line-height: 1.42 !important;
+        margin-bottom: 0.9rem !important;
+    }
+
+    .methodology-hero-section .extra-small.pt-3,
+    .seo-landing-hero .extra-small.pt-3 {
+        padding-top: 0.65rem !important;
+        margin-top: 0 !important;
+        text-align: center;
     }
 }
 
@@ -2990,15 +3029,6 @@ body {
 .projects-grid .project-slide {
     width: 100%;
     flex-shrink: initial;
-}
-
-.seo-landing-hero {
-    position: relative;
-    background: linear-gradient(135deg, var(--sc-navy) 0%, #082855 50%, #051a38 100%);
-    overflow: hidden;
-    min-height: clamp(500px, 65vh, 580px);
-    display: flex;
-    align-items: center;
 }
 
 .seo-breadcrumb {
