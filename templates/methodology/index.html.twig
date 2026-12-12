@@ -18,17 +18,21 @@
                         {{ methodology_config.heroTitlePrefix }} <span class="text-gradient-light">{{ methodology_config.heroTitleHighlight }}</span>{% if methodology_config.heroTitleSuffix %} {{ methodology_config.heroTitleSuffix }}{% endif %}
                     </h1>
 
-                    <p class="methodology-hero-subtitle text-white-50 mb-4 lead">
-                        {{ methodology_config.heroSubtitle }}
-                    </p>
+                    <div class="about-hero-manifesto border-start border-2 border-info ps-3 ps-md-4 mb-4">
+                        <p class="methodology-hero-subtitle text-white-75 mb-0 lead">
+                            {{ methodology_config.heroSubtitle }}
+                        </p>
+                    </div>
                 {% else %}
                     <h1 id="methodology-hero-title" class="methodology-hero-title mb-4" data-i18n-html="methodology_page.hero_title">
                         Metodología diseñada para <span class="text-gradient-light">entregas continuas</span> y valor medible
                     </h1>
 
-                    <p class="methodology-hero-subtitle text-white-50 mb-4 lead" data-i18n="methodology_page.hero_subtitle">
-                        Combinamos rigor de arquitectura, sprints iterativos y automatización CI/CD para convertir requerimientos complejos en software robusto, escalable y sin fricción operativa.
-                    </p>
+                    <div class="about-hero-manifesto border-start border-2 border-info ps-3 ps-md-4 mb-4">
+                        <p class="methodology-hero-subtitle text-white-75 mb-0 lead" data-i18n="methodology_page.hero_subtitle">
+                            Combinamos rigor de arquitectura, sprints iterativos y automatización CI/CD para convertir requerimientos complejos en software robusto, escalable y sin fricción operativa.
+                        </p>
+                    </div>
                 {% endif %}
 
                 <div class="methodology-hero-actions d-flex flex-wrap align-items-center gap-3 justify-content-center justify-content-lg-start mx-auto mx-lg-0">

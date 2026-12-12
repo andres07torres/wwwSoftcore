@@ -53,7 +53,9 @@
                 <h1 id="blog-article-title" class="methodology-hero-title mb-4">
                     {{ article.h1Prefix }} <span class="text-gradient-light">{{ article.h1Highlight }}</span>{% if article.h1Suffix %} {{ article.h1Suffix }}{% endif %}
                 </h1>
-                <p class="methodology-hero-subtitle text-white-50 mb-4 lead">{{ article.excerpt }}</p>
+                <div class="about-hero-manifesto border-start border-2 border-info ps-3 ps-md-4 mb-4">
+                    <p class="methodology-hero-subtitle text-white-75 mb-0 lead">{{ article.excerpt }}</p>
+                </div>
 
                 <div class="methodology-hero-actions d-flex flex-wrap align-items-center gap-3 justify-content-center justify-content-lg-start mx-auto mx-lg-0">
                     <a href="{{ path('app_services') }}#formulario-contacto" class="btn btn-hero-primary rounded-pill d-inline-flex align-items-center gap-2">

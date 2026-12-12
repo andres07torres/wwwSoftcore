@@ -772,6 +772,9 @@ body {
 }
 
 @media (max-width: 575.98px) {
+    .main-content {
+        padding-top: 60px;
+    }
     .navbar-logo {
         height: 44px;
         max-height: 44px;
@@ -2236,6 +2239,10 @@ body {
     border-color: var(--sc-cyan) !important;
 }
 
+.about-hero-manifesto > p {
+    margin-bottom: 0 !important;
+}
+
 .about-hero-stats {
     max-width: 480px;
 }
@@ -2531,10 +2538,14 @@ body {
         margin-bottom: 0.65rem !important;
     }
 
+    .seo-landing-hero .about-hero-manifesto {
+        margin-bottom: 1rem !important;
+    }
+
     .seo-landing-hero .methodology-hero-subtitle {
         font-size: 0.88rem !important;
         line-height: 1.45 !important;
-        margin-bottom: 1rem !important;
+        margin-bottom: 0 !important;
     }
 }
 
@@ -2575,10 +2586,14 @@ body {
         margin-bottom: 0.5rem !important;
     }
 
+    .seo-landing-hero .about-hero-manifesto {
+        margin-bottom: 0.9rem !important;
+    }
+
     .seo-landing-hero .methodology-hero-subtitle {
         font-size: 0.84rem !important;
         line-height: 1.42 !important;
-        margin-bottom: 0.9rem !important;
+        margin-bottom: 0 !important;
     }
 
     .methodology-hero-section .extra-small.pt-3,
@@ -2589,8 +2604,16 @@ body {
     }
 }
 
-/* Centrado de botones en héroes internos en móviles / pantallas pequeñas (< 992px) */
+/* Centrado de títulos y botones en héroes internos en móviles / pantallas pequeñas (< 992px) */
 @media (max-width: 991.98px) {
+    .about-hero-title,
+    .services-hero-title,
+    .methodology-hero-title,
+    .technology-hero-title,
+    .seo-landing-hero h1 {
+        text-align: center !important;
+    }
+
     .about-hero-actions,
     .services-hero-actions,
     .methodology-hero-actions,

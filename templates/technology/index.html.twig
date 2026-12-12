@@ -18,17 +18,21 @@
                         {{ cfg.heroTitlePrefix }} <span class="text-gradient-light">{{ cfg.heroTitleHighlight }}</span>
                     </h1>
 
-                    <p class="technology-hero-subtitle text-white-50 mb-4 lead">
-                        {{ cfg.heroSubtitle }}
-                    </p>
+                    <div class="about-hero-manifesto border-start border-2 border-info ps-3 ps-md-4 mb-4">
+                        <p class="technology-hero-subtitle text-white-75 mb-0 lead">
+                            {{ cfg.heroSubtitle }}
+                        </p>
+                    </div>
                 {% else %}
                     <h1 id="technology-hero-title" class="technology-hero-title mb-4" data-i18n-html="technology_page.hero_title">
                         Stack tecnológico seleccionado para <span class="text-gradient-light">rendimiento y escalabilidad</span>
                     </h1>
 
-                    <p class="technology-hero-subtitle text-white-50 mb-4 lead" data-i18n="technology_page.hero_subtitle">
-                        Elegimos lenguajes, frameworks y plataformas cloud con madurez comprobada, soporte activo y arquitecturas diseñadas para operaciones críticas de alta concurrencia.
-                    </p>
+                    <div class="about-hero-manifesto border-start border-2 border-info ps-3 ps-md-4 mb-4">
+                        <p class="technology-hero-subtitle text-white-75 mb-0 lead" data-i18n="technology_page.hero_subtitle">
+                            Elegimos lenguajes, frameworks y plataformas cloud con madurez comprobada, soporte activo y arquitecturas diseñadas para operaciones críticas de alta concurrencia.
+                        </p>
+                    </div>
                 {% endif %}
 
                 <div class="technology-hero-actions d-flex flex-wrap align-items-center gap-3 justify-content-center justify-content-lg-start mx-auto mx-lg-0">
