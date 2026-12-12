@@ -9,6 +9,7 @@
      1. HERO SECTION - QUIÉNES SOMOS
      ========================================================================= -->
 <section class="about-hero-section position-relative text-white" aria-labelledby="about-hero-title">
+    <img src="{{ has_config and about_config.heroImagePath ? about_config.heroImagePath : asset('assets/images/hero/hero-2.webp', 'vite') }}" alt="" aria-hidden="true" class="internal-hero-bg-img" loading="eager" decoding="async">
     <div class="about-hero-bg-overlay"></div>
     <div class="container position-relative py-0 py-lg-4">
         <div class="row align-items-center g-4 g-lg-5">

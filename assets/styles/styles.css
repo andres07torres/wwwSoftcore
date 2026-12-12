@@ -2243,6 +2243,37 @@ body {
     margin-bottom: 0 !important;
 }
 
+/* Imagen de fondo estática en héroes internos (estilo Inicio, sin carrusel) */
+.internal-hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.internal-hero-bg-img + .about-hero-bg-overlay,
+.internal-hero-bg-img + .services-hero-bg-overlay,
+.internal-hero-bg-img + .methodology-hero-bg-overlay,
+.internal-hero-bg-img + .technology-hero-bg-overlay {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(2, 116, 230, 0.16) 0%, transparent 60%),
+        radial-gradient(circle at 10% 80%, rgba(243, 112, 33, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(8, 32, 70, 0.88) 0%, rgba(8, 32, 70, 0.72) 50%, rgba(4, 20, 47, 0.90) 100%);
+    z-index: 1;
+}
+
+.about-hero-section > .container,
+.services-hero-section > .container,
+.methodology-hero-section > .container,
+.technology-hero-section > .container,
+.seo-landing-hero > .container {
+    z-index: 2;
+}
+
 .about-hero-stats {
     max-width: 480px;
 }
