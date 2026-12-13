@@ -3147,8 +3147,36 @@ body {
     box-shadow: 0 14px 30px rgba(8, 32, 70, 0.1) !important;
 }
 
-.seo-cta-band {
-    background: linear-gradient(135deg, #071d42 0%, #0a57ff 100%);
+.seo-cta-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--sc-navy) 0%, #082855 55%, #051a38 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 44px rgba(8, 32, 70, 0.16);
+}
+
+.seo-cta-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 85% 18%, rgba(2, 116, 230, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 8% 90%, rgba(243, 112, 33, 0.12) 0%, transparent 48%);
+    pointer-events: none;
+}
+
+.seo-cta-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.seo-cta-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--sc-cyan);
 }
 
 /* --------------------------------------------------------------------------

@@ -400,6 +400,8 @@ const translations = {
         'service_detail.read_case': 'Leer caso completo',
         'service_detail.other_services': 'Otros servicios especializados',
         'service_detail.all_services': 'Ver todos los servicios →',
+        'seo_cta.eyebrow': 'Siguiente Paso',
+        'seo_cta.whatsapp': 'Hablar por WhatsApp',
 
         // Legal común
         'legal.badge': 'Información Legal',
@@ -851,6 +853,8 @@ const translations = {
         'service_detail.read_case': 'Read full case study',
         'service_detail.other_services': 'Other specialized services',
         'service_detail.all_services': 'View all services →',
+        'seo_cta.eyebrow': 'Next Step',
+        'seo_cta.whatsapp': 'Chat on WhatsApp',
 
         // Legal Shared
         'legal.badge': 'Legal Information',
