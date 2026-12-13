@@ -85,6 +85,19 @@
     <div class="container">
         <div class="row g-5">
             <div class="col-12 col-lg-8">
+                {% if article.keyMetrics is defined and article.keyMetrics is not empty %}
+                    <div class="row g-3 mb-5" aria-label="Indicadores clave del artículo">
+                        {% for metric in article.keyMetrics %}
+                            <div class="col-12 col-sm-4">
+                                <div class="blog-kpi-card h-100 rounded-4 p-3 p-md-4">
+                                    <div class="blog-kpi-value">{{ metric.value }}</div>
+                                    <div class="blog-kpi-label">{{ metric.label }}</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
                 {% for section in article.sections %}
                     <section class="mb-5">
                         <h2 class="h4 fw-bold mb-3">{{ section.heading }}</h2>
@@ -102,7 +115,75 @@
                             </ul>
                         {% endif %}
                     </section>
+
+                    {% if loop.first and article.diagram is defined %}
+                        <figure class="blog-diagram-figure my-5">
+                            <div class="blog-diagram-header d-flex flex-wrap align-items-center justify-content-between gap-2 px-4 pt-4 pb-3">
+                                <span class="blog-diagram-eyebrow">Esquema de flujo técnico</span>
+                                <span class="blog-diagram-badge">{{ article.diagram.badge }}</span>
+                            </div>
+                            <div class="blog-diagram-body px-4 pb-4">
+                                <div class="blog-diagram-flow">
+                                    {% for node in article.diagram.nodes %}
+                                        <div class="blog-diagram-node">
+                                            <div class="blog-diagram-node-head">
+                                                <span class="blog-diagram-step">{{ loop.index }}</span>
+                                                <div>
+                                                    <div class="blog-diagram-node-title">{{ node.title }}</div>
+                                                    <div class="blog-diagram-tech">{{ node.tech }}</div>
+                                                </div>
+                                            </div>
+                                            <p class="blog-diagram-node-detail mb-0">{{ node.detail }}</p>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <figcaption class="blog-figure-caption px-4 py-3">{{ article.diagram.caption }}</figcaption>
+                        </figure>
+                    {% endif %}
                 {% endfor %}
+
+                {% if article.matrix is defined %}
+                    <figure class="blog-matrix-figure rounded-4 overflow-hidden mb-5">
+                        <div class="table-responsive">
+                            <table class="table blog-matrix-table mb-0 align-middle">
+                                <thead>
+                                    <tr>
+                                        {% for col in article.matrix.columns %}
+                                            <th scope="col">{{ col }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in article.matrix.rows %}
+                                        <tr>
+                                            {% for cell in row %}
+                                                <td class="{{ loop.first ? 'fw-semibold text-dark' : (loop.last ? 'blog-matrix-highlight' : 'text-muted') }}">{{ cell }}</td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <figcaption class="blog-figure-caption px-3 px-md-4 py-2">{{ article.matrix.caption }}</figcaption>
+                    </figure>
+                {% endif %}
+
+                {% if article.architectureNote is defined %}
+                    <div class="blog-arch-note rounded-4 p-4 mb-5">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="blog-arch-note-icon" aria-hidden="true">
+                                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="small fw-bold text-dark mb-1">Nota de Arquitectura SoftCorec</div>
+                                <p class="small text-muted mb-0 lh-base">{{ article.architectureNote }}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
 
                 <div class="pt-4 border-top d-flex flex-wrap gap-2">
                     {% for tag in article.tags %}

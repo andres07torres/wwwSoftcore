@@ -58,7 +58,7 @@
                     </div>
 
                     <div class="p-3 p-lg-4">
-                        {% for article in articles %}
+                        {% for article in articles|slice(0, 4) %}
                             <a href="{{ path('app_blog_show', {slug: article.slug}) }}" class="pipeline-step-row d-flex align-items-start gap-3 text-decoration-none{% if not loop.last %} pb-2 mb-2 border-bottom border-white-10{% endif %}">
                                 <span class="font-monospace text-info extra-small fw-bold">{{ '%02d'|format(loop.index) }}</span>
                                 <div>

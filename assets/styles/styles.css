@@ -3180,6 +3180,194 @@ body {
 }
 
 /* --------------------------------------------------------------------------
+   Blog Técnico: KPIs, Diagramas de Arquitectura y Figuras Comparativas (Editorial)
+   -------------------------------------------------------------------------- */
+.blog-kpi-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px !important;
+    box-shadow: none;
+}
+
+.blog-kpi-value {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-weight: 700;
+    color: var(--sc-navy);
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.02em;
+}
+
+.blog-kpi-label {
+    font-size: 0.82rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.blog-diagram-figure {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background-color: #f8fafc;
+    background-image: radial-gradient(#d8e0ea 1px, transparent 1px);
+    background-size: 18px 18px;
+    overflow: hidden;
+}
+
+.blog-diagram-header {
+    background: transparent;
+    border-bottom: 0;
+}
+
+.blog-diagram-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+}
+
+.blog-diagram-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sc-navy);
+    background-color: #ffffff;
+    border: 1px solid #dbe2ec;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.blog-diagram-body {
+    background: transparent;
+}
+
+.blog-diagram-flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    position: relative;
+}
+
+.blog-diagram-node {
+    background: #ffffff;
+    border: 1px solid #dde3ec;
+    border-radius: 10px;
+    padding: 1.05rem 1.15rem;
+    position: relative;
+    transition: border-color 0.2s ease;
+}
+
+.blog-diagram-node:hover {
+    border-color: #94a3b8;
+}
+
+.blog-diagram-node-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.blog-diagram-step {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--sc-navy);
+    background-color: #eef2f6;
+    border: 1px solid #d5dde7;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.blog-diagram-node-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.blog-diagram-tech {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #475569;
+    margin-top: 0.12rem;
+}
+
+.blog-diagram-node-detail {
+    font-size: 0.82rem;
+    color: #64748b;
+    line-height: 1.5;
+    padding-left: 2.35rem;
+}
+
+.blog-figure-caption {
+    font-size: 0.8rem;
+    color: #64748b;
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    line-height: 1.5;
+}
+
+.blog-matrix-figure {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px !important;
+    background: #ffffff;
+}
+
+.blog-matrix-table thead th {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-matrix-table tbody td {
+    font-size: 0.86rem;
+    padding: 0.85rem 1rem;
+    border-color: #eef2f6;
+}
+
+.blog-matrix-highlight {
+    color: #0f172a;
+    background-color: #f8fafc !important;
+    font-weight: 500;
+}
+
+.blog-arch-note {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid var(--sc-navy);
+    border-radius: 12px !important;
+}
+
+.blog-arch-note-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: var(--sc-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+    .blog-diagram-flow {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
    Botón Flotante de WhatsApp (Conversión directa)
    -------------------------------------------------------------------------- */
 .whatsapp-float {

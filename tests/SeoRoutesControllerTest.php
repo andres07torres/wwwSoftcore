@@ -74,12 +74,26 @@ final class SeoRoutesControllerTest extends WebTestCase
             'integrar-facturacion-electronica-sri-ecuador-api',
             'cuando-migrar-sistema-legado-docker-cloud',
             'erp-a-medida-vs-erp-saas-empresas-ecuador',
+            'seguridad-owasp-apis-empresariales-ecuador',
+            'app-movil-empresarial-offline-first-ventas-campo',
+            'optimizar-postgresql-alto-volumen-transacciones-erp',
+            'arquitectura-microservicios-vs-monolito-modular',
+            'automatizar-despliegues-cicd-sin-caidas-produccion',
+            'integracion-pasarelas-pago-ecuador-web-movil',
+            'auditoria-deuda-tecnica-software-empresarial',
+            'observabilidad-monitoreo-24-7-sistemas-criticos',
+            'portal-clientes-b2b-autoservicio-reducir-carga-operativa',
         ];
 
         foreach ($slugs as $slug) {
             $client->request('GET', '/blog/' . $slug);
             $this->assertResponseIsSuccessful();
             $this->assertSelectorExists('h1#blog-article-title');
+            $this->assertSelectorCount(3, '.blog-kpi-card');
+            $this->assertSelectorExists('.blog-diagram-figure');
+            $this->assertSelectorCount(4, '.blog-diagram-node');
+            $this->assertSelectorExists('.blog-matrix-figure');
+            $this->assertSelectorExists('.blog-arch-note');
             $this->assertStringContainsString('BlogPosting', $client->getResponse()->getContent());
         }
     }
