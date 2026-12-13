@@ -26,6 +26,11 @@
     box-sizing: border-box;
 }
 
+html {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
 body.sc-login-body,
 body.sc-admin-body {
     margin: 0;
@@ -33,6 +38,8 @@ body.sc-admin-body {
     background-color: var(--sc-bg);
     color: var(--sc-text);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 /* --------------------------------------------------------------------------
@@ -321,6 +328,9 @@ select.form-select.sc-form-control {
 .sc-admin-layout {
     display: flex;
     min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .sc-admin-sidebar,
