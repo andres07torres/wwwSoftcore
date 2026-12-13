@@ -13,7 +13,7 @@
     <div class="services-hero-bg-overlay"></div>
     <div class="container position-relative py-0 py-lg-4">
         <div class="row align-items-center g-4 g-lg-5">
-            <div class="col-12 col-lg-7">
+            <div class="col-12 col-lg-9">
                 {% if has_config %}
                     <h1 id="services-hero-title" class="services-hero-title mb-4">
                         {{ services_config.heroTitlePrefix }} <span class="text-gradient-light">{{ services_config.heroTitleHighlight }}</span>
@@ -72,27 +72,6 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </a>
-                </div>
-            </div>
-
-            <div class="col-12 col-lg-5 d-none d-lg-block">
-                <div class="services-hero-media position-relative">
-                    <div class="services-img-frame rounded-4 overflow-hidden shadow-lg border border-white-15">
-                        <img src="{{ has_config and services_config.heroImagePath ? services_config.heroImagePath : asset('assets/images/hero/hero-3.webp', 'vite') }}"
-                             alt="{{ has_config and services_config.heroCaption ? services_config.heroCaption : 'Equipo de ingeniería de software y cloud de SoftCorec desarrollando soluciones' }}"
-                             class="img-fluid w-100 services-hero-img"
-                             loading="eager">
-                        <div class="services-img-overlay"></div>
-                    </div>
-                    {% if has_config %}
-                        <div class="services-hero-caption text-white-50 extra-small pt-2 text-center text-lg-end">
-                            {{ services_config.heroCaption }}
-                        </div>
-                    {% else %}
-                        <div class="services-hero-caption text-white-50 extra-small pt-2 text-center text-lg-end" data-i18n="services_page.hero_caption">
-                            Desarrollo Full-Lifecycle & Arquitectura Cloud · SoftCorec
-                        </div>
-                    {% endif %}
                 </div>
             </div>
         </div>

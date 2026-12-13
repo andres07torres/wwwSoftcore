@@ -13,7 +13,7 @@
     <div class="about-hero-bg-overlay"></div>
     <div class="container position-relative py-0 py-lg-4">
         <div class="row align-items-center g-4 g-lg-5">
-            <div class="col-12 col-lg-7">
+            <div class="col-12 col-lg-9">
                 {% if has_config %}
                     <h1 id="about-hero-title" class="about-hero-title mb-4">
                         {{ about_config.heroTitlePrefix }} <span class="text-gradient-light">{{ about_config.heroTitleHighlight }}</span>{% if about_config.heroTitleSuffix %} {{ about_config.heroTitleSuffix }}{% endif %}
@@ -65,28 +65,6 @@
                         <div class="h4 fw-bold text-white mb-0">99.98%</div>
                         <div class="extra-small text-white-50" data-i18n="about.hero_stat3">Uptime Promedio</div>
                     </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-lg-5 d-none d-lg-block">
-                <div class="about-hero-media about-hero-card position-relative">
-                    <!-- Imagen Principal con marco redondeado e iluminación glass -->
-                    <div class="about-img-frame rounded-4 overflow-hidden shadow-lg border border-white-15">
-                        <img src="{{ has_config and about_config.heroImagePath ? about_config.heroImagePath : asset('assets/images/hero/hero-2.webp', 'vite') }}"
-                             alt="{{ has_config and about_config.heroCaption ? about_config.heroCaption : 'Equipo de ingeniería de software y arquitectura cloud de SoftCorec' }}"
-                             class="img-fluid w-100 about-hero-img"
-                             loading="eager">
-                        <div class="about-img-overlay"></div>
-                    </div>
-                    {% if has_config %}
-                        <div class="about-hero-caption text-white-50 extra-small pt-2 text-center text-lg-end">
-                            {{ about_config.heroCaption }}
-                        </div>
-                    {% else %}
-                        <div class="about-hero-caption text-white-50 extra-small pt-2 text-center text-lg-end" data-i18n="about.hero_caption">
-                            Ingeniería de Software & Arquitectura Cloud · SoftCorec
-                        </div>
-                    {% endif %}
                 </div>
             </div>
         </div>

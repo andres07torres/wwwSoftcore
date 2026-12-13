@@ -24,7 +24,7 @@ final class ServicesControllerTest extends WebTestCase
         $this->assertSelectorExists('.services-hero-section');
         $this->assertSelectorExists('#services-hero-title');
         $this->assertSelectorTextContains('#services-hero-title', 'Servicios de ingeniería diseñados');
-        $this->assertSelectorExists('.services-img-frame img');
+        $this->assertSelectorExists('.services-hero-section img.internal-hero-bg-img');
 
         // 3. Catálogo de Servicios (6 tarjetas)
         $this->assertSelectorExists('#catalogo');
