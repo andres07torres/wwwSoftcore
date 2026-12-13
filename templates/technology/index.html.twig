@@ -13,7 +13,7 @@
     <div class="technology-hero-bg-overlay"></div>
     <div class="container position-relative py-0 py-lg-4">
         <div class="row align-items-center g-4 g-lg-5">
-            <div class="col-12 col-lg-7">
+            <div class="col-12 col-lg-9">
                 {% if cfg %}
                     <h1 id="technology-hero-title" class="technology-hero-title mb-4">
                         {{ cfg.heroTitlePrefix }} <span class="text-gradient-light">{{ cfg.heroTitleHighlight }}</span>
@@ -49,59 +49,6 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </a>
-                </div>
-            </div>
-
-            <!-- Panel de Arquitectura de Stack (diferenciador visual en desktop) -->
-            <div class="col-12 col-lg-5 d-none d-lg-block">
-                <div class="technology-hero-card card border border-white-15 rounded-4 shadow-lg overflow-hidden bg-glass text-white">
-                    <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom border-white-10 bg-black-20">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="console-circle console-circle-red"></span>
-                            <span class="console-circle console-circle-yellow"></span>
-                            <span class="console-circle console-circle-green"></span>
-                            <span class="extra-small font-monospace text-white-50 ms-1">{{ cfg ? cfg.specLabel : 'stack-architecture.spec' }}</span>
-                        </div>
-                        <span class="extra-small font-monospace text-info">{{ cfg ? cfg.specStatus : 'verified' }}</span>
-                    </div>
-
-                    <div class="p-3 p-lg-4">
-                        {% if cfg %}
-                            <div class="tech-stack-row pb-2 mb-2 border-bottom border-white-10">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1">{{ cfg.stackLayer1Label }}</div>
-                                <div class="text-white fw-bold extra-small">{{ cfg.stackLayer1Value }}</div>
-                            </div>
-                            <div class="tech-stack-row pb-2 mb-2 border-bottom border-white-10">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1">{{ cfg.stackLayer2Label }}</div>
-                                <div class="text-white fw-bold extra-small">{{ cfg.stackLayer2Value }}</div>
-                            </div>
-                            <div class="tech-stack-row pb-2 mb-2 border-bottom border-white-10">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1">{{ cfg.stackLayer3Label }}</div>
-                                <div class="text-white fw-bold extra-small">{{ cfg.stackLayer3Value }}</div>
-                            </div>
-                            <div class="tech-stack-row">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1">{{ cfg.stackLayer4Label }}</div>
-                                <div class="text-white fw-bold extra-small">{{ cfg.stackLayer4Value }}</div>
-                            </div>
-                        {% else %}
-                            <div class="tech-stack-row pb-2 mb-2 border-bottom border-white-10">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1" data-i18n="technology_page.stack_layer1_label">Capa de Aplicación & APIs</div>
-                                <div class="text-white fw-bold extra-small">PHP 8.5 (Symfony) · Python (FastAPI/Django) · Go</div>
-                            </div>
-                            <div class="tech-stack-row pb-2 mb-2 border-bottom border-white-10">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1" data-i18n="technology_page.stack_layer2_label">Frontend & Desarrollo Móvil</div>
-                                <div class="text-white fw-bold extra-small">Kotlin (Android) · TypeScript · Vue.js · React · Vite</div>
-                            </div>
-                            <div class="tech-stack-row pb-2 mb-2 border-bottom border-white-10">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1" data-i18n="technology_page.stack_layer3_label">Infraestructura Cloud & DevOps</div>
-                                <div class="text-white fw-bold extra-small">AWS · GCP · Docker · Kubernetes · Terraform · CI/CD</div>
-                            </div>
-                            <div class="tech-stack-row">
-                                <div class="extra-small text-white-50 text-uppercase fw-semibold mb-1" data-i18n="technology_page.stack_layer4_label">Datos, Caché & Mensajería</div>
-                                <div class="text-white fw-bold extra-small">PostgreSQL · Redis · RabbitMQ · Elasticsearch</div>
-                            </div>
-                        {% endif %}
-                    </div>
                 </div>
             </div>
         </div>

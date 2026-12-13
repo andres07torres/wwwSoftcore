@@ -34,10 +34,13 @@ final class BlogArticleCatalog
     private function enriched(): array
     {
         $supplements = $this->visualSupplements();
+        $english = $this->englishTranslations();
         $result = [];
 
         foreach ($this->indexed() as $slug => $article) {
-            $result[$slug] = array_merge($article, $supplements[$slug] ?? []);
+            $result[$slug] = array_merge($article, $supplements[$slug] ?? [], [
+                'en' => $english[$slug] ?? [],
+            ]);
         }
 
         return $result;
@@ -885,6 +888,123 @@ final class BlogArticleCatalog
                     ],
                 ],
                 'architectureNote' => 'Empieza habilitando el portal con tus 20 clientes mayoristas más recurrentes: validarás adopción real en las primeras 2 semanas y liberarás horas clave de tu equipo comercial.',
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, array<string, string>>
+     */
+    private function englishTranslations(): array
+    {
+        return [
+            'integrar-facturacion-electronica-sri-ecuador-api' => [
+                'category' => 'Integrations & Ecuador',
+                'title' => 'How to integrate Ecuador SRI e-invoicing via API without slowing down operations',
+                'h1Prefix' => 'How to integrate',
+                'h1Highlight' => 'Ecuador SRI e-invoicing',
+                'h1Suffix' => 'via API without slowing down operations',
+                'excerpt' => 'Learn how to design a resilient integration with SRI SOAP services (Reception & Authorization), preventing POS or ERP freezes when SRI latency spikes.',
+                'author' => 'SoftCorec Architecture Team',
+            ],
+            'cuando-migrar-sistema-legado-docker-cloud' => [
+                'category' => 'Cloud & DevOps',
+                'title' => 'When to migrate a legacy system to Docker and Cloud (without halting your business)',
+                'h1Prefix' => 'When to migrate a legacy system to',
+                'h1Highlight' => 'Docker and Cloud',
+                'h1Suffix' => '(without halting your business)',
+                'excerpt' => 'Discover the 5 technical and financial signs that it is time to modernize your infrastructure and how to execute a progressive, zero-risk migration.',
+                'author' => 'SoftCorec Cloud & DevOps Team',
+            ],
+            'erp-a-medida-vs-erp-saas-empresas-ecuador' => [
+                'category' => 'IT Strategy',
+                'title' => 'Custom ERP vs. SaaS ERP: how to choose the best option for your growing company',
+                'h1Prefix' => 'Custom ERP vs. SaaS ERP:',
+                'h1Highlight' => 'how to choose the best option',
+                'h1Suffix' => 'for your growing company',
+                'excerpt' => 'We analyze with financial and technical rigor when to adopt a standard SaaS ERP and at what point a custom ERP delivers higher ROI.',
+                'author' => 'SoftCorec Consulting Team',
+            ],
+            'seguridad-owasp-apis-empresariales-ecuador' => [
+                'category' => 'Security & Hardening',
+                'title' => 'OWASP security for enterprise APIs: how to harden B2B integrations and critical data',
+                'h1Prefix' => 'OWASP security for',
+                'h1Highlight' => 'enterprise APIs',
+                'h1Suffix' => 'and mission-critical B2B integrations',
+                'excerpt' => 'Practical guide to mitigating the most common OWASP API Security Top 10 vulnerabilities before exposing your ERP, banking, or client portal endpoints.',
+                'author' => 'SoftCorec Security & Architecture Team',
+            ],
+            'app-movil-empresarial-offline-first-ventas-campo' => [
+                'category' => 'Mobile Development',
+                'title' => 'Offline-first mobile apps for field sales and logistics without data loss',
+                'h1Prefix' => 'Offline-first',
+                'h1Highlight' => 'mobile apps',
+                'h1Suffix' => 'for field sales and logistics operations',
+                'excerpt' => 'Learn how to structure local sync, conflict resolution, and idempotent queues so sales reps and drivers operate uninterrupted without signal.',
+                'author' => 'SoftCorec Mobile & UX Team',
+            ],
+            'optimizar-postgresql-alto-volumen-transacciones-erp' => [
+                'category' => 'Databases',
+                'title' => 'How to optimize PostgreSQL for high-volume transactions in ERPs and financial systems',
+                'h1Prefix' => 'How to optimize',
+                'h1Highlight' => 'PostgreSQL',
+                'h1Suffix' => 'for high-volume transactions in ERPs',
+                'excerpt' => 'Practical keys to eliminating slow month-end closings, executive reports, and heavy inventory queries without oversizing your cloud database.',
+                'author' => 'SoftCorec Data & Backend Team',
+            ],
+            'arquitectura-microservicios-vs-monolito-modular' => [
+                'category' => 'Software Architecture',
+                'title' => 'Modular monolith vs. microservices: which architecture fits your company stage',
+                'h1Prefix' => 'Modular monolith vs.',
+                'h1Highlight' => 'microservices',
+                'h1Suffix' => 'based on your company growth stage',
+                'excerpt' => 'Adopting microservices too early multiplies cloud costs and slows delivery. Learn when a well-structured modular monolith is the smarter choice.',
+                'author' => 'SoftCorec Architecture Team',
+            ],
+            'automatizar-despliegues-cicd-sin-caidas-produccion' => [
+                'category' => 'Cloud & DevOps',
+                'title' => 'Zero-downtime CI/CD in production: automating tests and releases with Blue/Green & Docker',
+                'h1Prefix' => 'Zero-downtime CI/CD in',
+                'h1Highlight' => 'production',
+                'h1Suffix' => 'with automated tests, Docker, and Blue/Green',
+                'excerpt' => 'Eliminate late-night manual deploys and release anxiety. Learn how to build a reliable CI/CD pipeline with instant rollbacks.',
+                'author' => 'SoftCorec Cloud & DevOps Team',
+            ],
+            'integracion-pasarelas-pago-ecuador-web-movil' => [
+                'category' => 'Integrations & Ecuador',
+                'title' => 'Payment gateway integration and automated reconciliation for web & mobile platforms in Ecuador',
+                'h1Prefix' => 'Integration of',
+                'h1Highlight' => 'payment gateways',
+                'h1Suffix' => 'and automated reconciliation in Ecuador',
+                'excerpt' => 'Avoid duplicate charges, unconfirmed paid orders, and accounting mismatches when connecting online payments with your ERP and e-invoicing.',
+                'author' => 'SoftCorec Architecture Team',
+            ],
+            'auditoria-deuda-tecnica-software-empresarial' => [
+                'category' => 'Consulting & Audit',
+                'title' => 'Technical debt audit: how to diagnose a slow or unstable system before rewriting it',
+                'h1Prefix' => 'Technical debt',
+                'h1Highlight' => 'audit',
+                'h1Suffix' => 'before committing to a full rewrite',
+                'excerpt' => 'Rewriting from scratch is not always the best investment. Discover what we evaluate in a technical audit to restore speed and stability in weeks.',
+                'author' => 'SoftCorec Consulting Team',
+            ],
+            'observabilidad-monitoreo-24-7-sistemas-criticos' => [
+                'category' => 'Cloud & DevOps',
+                'title' => '24/7 observability for critical systems: logs, metrics, and alerts before clients notice issues',
+                'h1Prefix' => '24/7 observability for',
+                'h1Highlight' => 'critical systems',
+                'h1Suffix' => 'to catch failures before your customers do',
+                'excerpt' => 'Finding out about an outage from a customer call is too late. Learn how to instrument your apps to diagnose incidents in minutes.',
+                'author' => 'SoftCorec Cloud & DevOps Team',
+            ],
+            'portal-clientes-b2b-autoservicio-reducir-carga-operativa' => [
+                'category' => 'Digital Transformation',
+                'title' => 'B2B self-service portals: how to cut operational workload by up to 60% in orders and billing',
+                'h1Prefix' => 'B2B self-service',
+                'h1Highlight' => 'portals',
+                'h1Suffix' => 'to automate orders, receivables, and invoicing',
+                'excerpt' => 'Let wholesale clients check stock, place recurring orders, download SRI invoices, and review account balances 24/7 without manual intervention.',
+                'author' => 'SoftCorec Product & UX Team',
             ],
         ];
     }

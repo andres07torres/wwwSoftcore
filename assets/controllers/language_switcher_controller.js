@@ -998,5 +998,20 @@ export default class extends Controller {
                 el.setAttribute('placeholder', dict[key]);
             }
         });
+
+        // Elementos dinámicos con traducción inline en inglés (data-i18n-en / data-i18n-en-html)
+        document.querySelectorAll('[data-i18n-en]').forEach(el => {
+            if (!Object.prototype.hasOwnProperty.call(el.dataset, 'i18nEs')) {
+                el.dataset.i18nEs = el.textContent;
+            }
+            el.textContent = lang === 'en' ? el.getAttribute('data-i18n-en') : el.dataset.i18nEs;
+        });
+
+        document.querySelectorAll('[data-i18n-en-html]').forEach(el => {
+            if (!Object.prototype.hasOwnProperty.call(el.dataset, 'i18nEsHtml')) {
+                el.dataset.i18nEsHtml = el.innerHTML;
+            }
+            el.innerHTML = lang === 'en' ? el.getAttribute('data-i18n-en-html') : el.dataset.i18nEsHtml;
+        });
     }
 }

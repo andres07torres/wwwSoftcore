@@ -9,7 +9,7 @@ final class CaseStudyCatalog
      */
     public function all(): array
     {
-        return array_values($this->indexed());
+        return array_values($this->enriched());
     }
 
     /**
@@ -17,7 +17,7 @@ final class CaseStudyCatalog
      */
     public function findBySlug(string $slug): ?array
     {
-        return $this->indexed()[$slug] ?? null;
+        return $this->enriched()[$slug] ?? null;
     }
 
     /**
@@ -26,6 +26,23 @@ final class CaseStudyCatalog
     public function slugs(): array
     {
         return array_keys($this->indexed());
+    }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    private function enriched(): array
+    {
+        $english = $this->englishTranslations();
+        $result = [];
+
+        foreach ($this->indexed() as $slug => $item) {
+            $result[$slug] = array_merge($item, [
+                'en' => $english[$slug] ?? [],
+            ]);
+        }
+
+        return $result;
     }
 
     /**
@@ -157,6 +174,43 @@ final class CaseStudyCatalog
                 ],
                 'technologies' => ['React', 'TypeScript', 'Vite', 'PostgreSQL'],
                 'relatedServiceSlug' => 'desarrollo-web-y-movil',
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, array<string, string>>
+     */
+    private function englishTranslations(): array
+    {
+        return [
+            'erp-web-gestion-operativa-logistica' => [
+                'category' => 'Custom Software',
+                'client' => 'Logistics & Distribution Sector',
+                'title' => 'Operations Management Platform (Web ERP)',
+                'summary' => 'Modular web system for inventory control, real-time order traceability, and automated billing with executive dashboards.',
+                'metric' => '-42% operational processing time',
+            ],
+            'portal-autoservicio-api-b2b-financiero' => [
+                'category' => 'Web & APIs',
+                'client' => 'Financial Services',
+                'title' => 'Self-Service Portal & B2B API',
+                'summary' => 'High-concurrency RESTful architecture with OAuth2 authentication, payment gateway integration, and async Redis caching.',
+                'metric' => '99.98% availability under load',
+            ],
+            'migracion-cloud-pipeline-cicd-retail' => [
+                'category' => 'Cloud & DevOps',
+                'client' => 'Regional Retail',
+                'title' => 'Cloud Migration & CI/CD Pipeline',
+                'summary' => 'Containerization of legacy applications, Infrastructure as Code, and zero-downtime automated deployments with 24/7 monitoring.',
+                'metric' => '5x faster deployments',
+            ],
+            'aplicacion-web-analitica-sector-salud' => [
+                'category' => 'Frontend & UX',
+                'client' => 'Healthcare Sector',
+                'title' => 'Interactive Clinical Analytics Web App',
+                'summary' => 'Mobile-first reactive interface for clinical KPI visualization, exportable reporting, and granular role permissions.',
+                'metric' => 'Core Web Vitals 98/100',
             ],
         ];
     }

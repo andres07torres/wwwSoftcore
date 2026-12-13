@@ -13,7 +13,7 @@
     <div class="methodology-hero-bg-overlay"></div>
     <div class="container position-relative py-0 py-lg-4">
         <div class="row align-items-center g-4 g-lg-5">
-            <div class="col-12 col-lg-7">
+            <div class="col-12 col-lg-9">
                 {% if has_config %}
                     <h1 id="methodology-hero-title" class="methodology-hero-title mb-4">
                         {{ methodology_config.heroTitlePrefix }} <span class="text-gradient-light">{{ methodology_config.heroTitleHighlight }}</span>{% if methodology_config.heroTitleSuffix %} {{ methodology_config.heroTitleSuffix }}{% endif %}
@@ -58,71 +58,6 @@
                         Ciclos de 2 semanas · Demostraciones en staging · Transparencia radical
                     </div>
                 {% endif %}
-            </div>
-
-            <!-- Panel de Pipeline de Entrega Continua (diferenciador visual de metodología en desktop) -->
-            <div class="col-12 col-lg-5 d-none d-lg-block">
-                <div class="methodology-hero-console card border border-white-15 rounded-4 shadow-lg overflow-hidden bg-glass text-white">
-                    <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom border-white-10 bg-black-20">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="console-circle console-circle-red"></span>
-                            <span class="console-circle console-circle-yellow"></span>
-                            <span class="console-circle console-circle-green"></span>
-                            <span class="extra-small font-monospace text-white-50 ms-1">{{ has_config and methodology_config.pipelineLabel ? methodology_config.pipelineLabel : 'pipeline: agile-lifecycle.yaml' }}</span>
-                        </div>
-                        <span class="extra-small font-monospace text-info">active</span>
-                    </div>
-                    
-                    <div class="p-3 p-lg-4">
-                        {% if phases is defined and phases is not empty %}
-                            {% for phase in phases %}
-                                <div class="pipeline-step-row d-flex align-items-start gap-3{% if not loop.last %} pb-2 mb-2 border-bottom border-white-10{% endif %}">
-                                    <span class="font-monospace text-info extra-small fw-bold">{{ '%02d'|format(loop.index) }}</span>
-                                    <div>
-                                        <div class="extra-small fw-semibold text-white">{{ phase.title }}</div>
-                                        <div class="extra-small text-white-50">{{ phase.deliverable }}</div>
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        {% else %}
-                        <div class="pipeline-step-row d-flex align-items-start gap-3 pb-2 mb-2 border-bottom border-white-10">
-                            <span class="font-monospace text-info extra-small fw-bold">01</span>
-                            <div>
-                                <div class="extra-small fw-semibold text-white" data-i18n="methodology_page.pipe1_title">Descubrimiento & Estrategia</div>
-                                <div class="extra-small text-white-50" data-i18n="methodology_page.pipe1_desc">SAD, contratos y backlog priorizado</div>
-                            </div>
-                        </div>
-                        <div class="pipeline-step-row d-flex align-items-start gap-3 pb-2 mb-2 border-bottom border-white-10">
-                            <span class="font-monospace text-info extra-small fw-bold">02</span>
-                            <div>
-                                <div class="extra-small fw-semibold text-white" data-i18n="methodology_page.pipe2_title">Arquitectura & Diseño C4</div>
-                                <div class="extra-small text-white-50" data-i18n="methodology_page.pipe2_desc">OpenAPI, esquemas BD e infraestructura base</div>
-                            </div>
-                        </div>
-                        <div class="pipeline-step-row d-flex align-items-start gap-3 pb-2 mb-2 border-bottom border-white-10">
-                            <span class="font-monospace text-info extra-small fw-bold">03</span>
-                            <div>
-                                <div class="extra-small fw-semibold text-white" data-i18n="methodology_page.pipe3_title">Sprints Ágiles Iterativos</div>
-                                <div class="extra-small text-white-50" data-i18n="methodology_page.pipe3_desc">Entregas quincenales funcionales en staging</div>
-                            </div>
-                        </div>
-                        <div class="pipeline-step-row d-flex align-items-start gap-3 pb-2 mb-2 border-bottom border-white-10">
-                            <span class="font-monospace text-info extra-small fw-bold">04</span>
-                            <div>
-                                <div class="extra-small fw-semibold text-white" data-i18n="methodology_page.pipe4_title">QA & Hardening OWASP</div>
-                                <div class="extra-small text-white-50" data-i18n="methodology_page.pipe4_desc">Tests automatizados de carga y seguridad</div>
-                            </div>
-                        </div>
-                        <div class="pipeline-step-row d-flex align-items-start gap-3">
-                            <span class="font-monospace text-info extra-small fw-bold">05</span>
-                            <div>
-                                <div class="extra-small fw-semibold text-white" data-i18n="methodology_page.pipe5_title">Despliegue Continuo Cloud</div>
-                                <div class="extra-small text-white-50" data-i18n="methodology_page.pipe5_desc">Zero-downtime, telemetría y soporte 24/7</div>
-                            </div>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
             </div>
         </div>
     </div>

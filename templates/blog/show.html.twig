@@ -51,11 +51,11 @@
     <div class="container position-relative py-0 py-lg-4">
         <div class="row align-items-center">
             <div class="col-12 col-lg-9">
-                <h1 id="blog-article-title" class="methodology-hero-title mb-4">
+                <h1 id="blog-article-title" class="methodology-hero-title mb-4"{% if article.en.h1Highlight is defined %} data-i18n-en-html="{{ article.en.h1Prefix }} <span class=&quot;text-gradient-light&quot;>{{ article.en.h1Highlight }}</span>{% if article.en.h1Suffix %} {{ article.en.h1Suffix }}{% endif %}"{% endif %}>
                     {{ article.h1Prefix }} <span class="text-gradient-light">{{ article.h1Highlight }}</span>{% if article.h1Suffix %} {{ article.h1Suffix }}{% endif %}
                 </h1>
                 <div class="about-hero-manifesto border-start border-2 border-info ps-3 ps-md-4 mb-4">
-                    <p class="methodology-hero-subtitle text-white-75 mb-0 lead">{{ article.excerpt }}</p>
+                    <p class="methodology-hero-subtitle text-white-75 mb-0 lead"{% if article.en.excerpt is defined %} data-i18n-en="{{ article.en.excerpt }}"{% endif %}>{{ article.excerpt }}</p>
                 </div>
 
                 <div class="methodology-hero-actions d-flex flex-wrap align-items-center gap-3 justify-content-center justify-content-lg-start mx-auto mx-lg-0">
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="text-white-50 extra-small pt-3 mt-1">
-                    <span data-i18n="blog_page.by">Por</span> <strong class="text-white">{{ article.author }}</strong> · <time datetime="{{ article.publishedAt }}">{{ article.publishedAt }}</time> · {{ article.readingMinutes }} <span data-i18n="blog_page.min_read">min de lectura</span>
+                    <span data-i18n="blog_page.by">Por</span> <strong class="text-white"{% if article.en.author is defined %} data-i18n-en="{{ article.en.author }}"{% endif %}>{{ article.author }}</strong> · <time datetime="{{ article.publishedAt }}">{{ article.publishedAt }}</time> · {{ article.readingMinutes }} <span data-i18n="blog_page.min_read">min de lectura</span>
                 </div>
             </div>
         </div>
@@ -213,8 +213,8 @@
                         <div class="d-flex flex-column gap-3">
                             {% for other in other_articles %}
                                 <a href="{{ path('app_blog_show', {slug: other.slug}) }}" class="text-decoration-none">
-                                    <div class="small fw-semibold text-dark">{{ other.title }}</div>
-                                    <div class="extra-small text-muted">{{ other.category }} · {{ other.readingMinutes }} min</div>
+                                    <div class="small fw-semibold text-dark"{% if other.en.title is defined %} data-i18n-en="{{ other.en.title }}"{% endif %}>{{ other.title }}</div>
+                                    <div class="extra-small text-muted"><span{% if other.en.category is defined %} data-i18n-en="{{ other.en.category }}"{% endif %}>{{ other.category }}</span> · {{ other.readingMinutes }} min</div>
                                 </a>
                             {% endfor %}
                         </div>
