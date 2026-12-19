@@ -3,7 +3,7 @@
 {% block title %}{{ case_study.seoTitle }}{% endblock %}
 {% block meta_description %}{{ case_study.metaDescription }}{% endblock %}
 {% block og_type %}article{% endblock %}
-{% block og_image %}{{ canonical_host ~ asset('images/preview.webp') }}{% endblock %}
+{% block og_image %}{{ canonical_host ~ '/images/preview.webp' }}{% endblock %}
 {% block og_image_type %}image/webp{% endblock %}
 {% block og_image_width %}1200{% endblock %}
 {% block og_image_height %}630{% endblock %}
