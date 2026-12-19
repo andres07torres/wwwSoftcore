@@ -32,7 +32,7 @@
             {% if hero_slides is defined and hero_slides is not empty %}
                 {% for slide in hero_slides %}
                     <div class="carousel-item{% if loop.first %} active{% endif %}">
-                        <img src="{{ slide.imagePath }}" class="d-block w-100 hero-fullscreen-img" alt="{{ slide.altText }}" loading="{{ loop.first ? 'eager' : 'lazy' }}" decoding="async"{% if loop.first %} fetchpriority="high"{% endif %}>
+                        <img src="{{ slide.imagePath }}" width="1672" height="941" class="d-block w-100 hero-fullscreen-img" alt="{{ slide.altText }}" loading="{{ loop.first ? 'eager' : 'lazy' }}" decoding="async"{% if loop.first %} fetchpriority="high"{% endif %}>
                         <div class="hero-slide-overlay"></div>
                     </div>
                 {% endfor %}
@@ -42,15 +42,15 @@
                     <div class="hero-slide-overlay"></div>
                 </div>
                 <div class="carousel-item">
-                    <img src="{{ asset('assets/images/hero/hero-2.webp', 'vite') }}" class="d-block w-100 hero-fullscreen-img" alt="Equipo colaborando en desarrollo y cloud" loading="lazy">
+                    <img src="{{ asset('assets/images/hero/hero-2.webp', 'vite') }}" width="1672" height="941" class="d-block w-100 hero-fullscreen-img" alt="Equipo colaborando en desarrollo y cloud" loading="lazy">
                     <div class="hero-slide-overlay"></div>
                 </div>
                 <div class="carousel-item">
-                    <img src="{{ asset('assets/images/hero/hero-3.webp', 'vite') }}" class="d-block w-100 hero-fullscreen-img" alt="Jornada productiva en ingeniería de software" loading="lazy">
+                    <img src="{{ asset('assets/images/hero/hero-3.webp', 'vite') }}" width="1672" height="941" class="d-block w-100 hero-fullscreen-img" alt="Jornada productiva en ingeniería de software" loading="lazy">
                     <div class="hero-slide-overlay"></div>
                 </div>
                 <div class="carousel-item">
-                    <img src="{{ asset('assets/images/hero/hero-4.webp', 'vite') }}" class="d-block w-100 hero-fullscreen-img" alt="Planificación y arquitectura de soluciones tecnológicas" loading="lazy">
+                    <img src="{{ asset('assets/images/hero/hero-4.webp', 'vite') }}" width="1672" height="941" class="d-block w-100 hero-fullscreen-img" alt="Planificación y arquitectura de soluciones tecnológicas" loading="lazy">
                     <div class="hero-slide-overlay"></div>
                 </div>
             {% endif %}
