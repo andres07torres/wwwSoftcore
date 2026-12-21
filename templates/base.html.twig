@@ -18,8 +18,8 @@
         <meta property="og:url" content="{{ canonical_url }}">
         <meta property="og:title" content="{{ block('title') }}">
         <meta property="og:description" content="{{ block('meta_description') }}">
-        <meta property="og:image" content="{% block og_image %}{{ canonical_host ~ '/images/og-preview.jpg' }}{% endblock %}">
-        <meta property="og:image:type" content="{% block og_image_type %}image/jpeg{% endblock %}">
+        <meta property="og:image" content="{% block og_image %}{{ canonical_host ~ '/images/og-preview.webp' }}{% endblock %}">
+        <meta property="og:image:type" content="{% block og_image_type %}image/webp{% endblock %}">
         <meta property="og:image:width" content="{% block og_image_width %}1200{% endblock %}">
         <meta property="og:image:height" content="{% block og_image_height %}630{% endblock %}">
 
@@ -189,7 +189,7 @@
                 <div class="container-fluid px-3 px-lg-5">
                     <!-- LOGO SVG compilado por Vite -->
                     <a class="navbar-brand d-flex align-items-center" href="{{ path('app_home') }}">
-                        <img src="{{ asset('assets/images/softcore-logo.svg', 'vite') }}" alt="SoftCorec" class="navbar-logo" width="106" height="58">
+                        <img src="{{ asset('assets/images/softcore-logo.svg', 'vite') }}" alt="SoftCorec" class="navbar-logo" width="102" height="56">
                     </a>
 
                     <!-- Acciones de Cabecera Móvil (Botón Consultoría compacto + Botón Hamburguesa) -->
