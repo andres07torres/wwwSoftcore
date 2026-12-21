@@ -184,6 +184,18 @@ body {
     background-color: transparent !important;
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
+}
+
+@media (min-width: 992px) and (max-width: 1279.98px) {
+    .navbar-nav .nav-link {
+        padding: 0.45rem 0.5rem !important;
+        font-size: 0.875rem;
+    }
+
+    .navbar-actions {
+        gap: 0.5rem !important;
+    }
 }
 
 /* Contenedor del texto del enlace para delimitar exactamente el ancho de la palabra */
