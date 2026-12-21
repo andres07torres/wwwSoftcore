@@ -5,6 +5,7 @@
 
 {% block body %}
 {% set social_links = site_social_links() %}
+{% set wa_base = social_links.whatsappUrl ? social_links.whatsappUrl|split('?')|first : 'https://wa.me/' %}
 <section class="seo-landing-hero position-relative text-white" aria-labelledby="internships-hero-title">
     <img src="{{ asset('assets/images/hero/hero-2.webp', 'vite') }}" alt="" aria-hidden="true" class="internal-hero-bg-img" loading="eager" decoding="async">
     <div class="methodology-hero-bg-overlay"></div>
@@ -119,16 +120,13 @@
                                     </ul>
                                 {% endif %}
 
-                                <div class="alert {{ vacancy.hasIesAffiliation ? 'alert-info' : 'alert-warning' }} border-0 rounded-4 p-3 mb-4 small" role="note">
-                                    <strong>Nota sobre convenio IES:</strong> {{ vacancy.iesNote }}
-                                </div>
-
                                 <div class="d-flex flex-wrap gap-2">
                                     <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-primary rounded-pill px-4">
                                         Postular a esta vacante
                                     </a>
                                     {% if social_links.whatsappActive %}
-                                        <a href="{{ social_links.whatsappHref }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill px-4">
+                                        {% set wa_vacancy_msg = 'Hola SoftCorec, estoy interesado en la vacante de pasantía: ' ~ vacancy.title %}
+                                        <a href="{{ wa_base ~ '?text=' ~ wa_vacancy_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill px-4">
                                             Consultar por WhatsApp
                                         </a>
                                     {% endif %}
@@ -150,7 +148,8 @@
                         Ir al formulario de contacto
                     </a>
                     {% if social_links.whatsappActive %}
-                        <a href="{{ social_links.whatsappHref }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill w-100 mb-2">
+                        {% set wa_sidebar_msg = 'Hola SoftCorec, estoy interesado en postular a las pasantías' %}
+                        <a href="{{ wa_base ~ '?text=' ~ wa_sidebar_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill w-100 mb-2">
                             Consultar por WhatsApp
                         </a>
                     {% endif %}
