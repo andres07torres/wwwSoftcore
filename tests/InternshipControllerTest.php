@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Tests;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+final class InternshipControllerTest extends WebTestCase
+{
+    public function testInternshipsPageLoadsSuccessfully(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/pasantias');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1#internships-hero-title', 'Pasantías en SoftCorec');
+        $this->assertSelectorExists('.navbar-nav a.nav-link.active[href="/pasantias"]');
+        $this->assertSelectorExists('.main-footer a[href="/pasantias"]');
+    }
+
+    public function testServicesFormIncludesInternshipsOptionAndHandlesSubmission(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/servicios');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('#contact_service option[value="pasantias"]');
+
+        $form = $crawler->filter('#servicesInquiryForm')->form([
+            'name' => 'Ana Pérez',
+            'email' => 'ana.perez@example.com',
+            'company' => 'UTMACH - Ingeniería en Software',
+            'service' => 'pasantias',
+            'message' => 'Busco pasantía en desarrollo web con Symfony y React.',
+        ]);
+        $client->submit($form);
+
+        $this->assertResponseRedirects('/servicios?servicio=pasantias#formulario-contacto');
+        $client->followRedirect();
+        $this->assertSelectorTextContains('.services-form-card .alert-success', 'solicitud de pasantía');
+    }
+}

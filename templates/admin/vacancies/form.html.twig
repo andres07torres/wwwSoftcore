@@ -1,0 +1,94 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ is_edit ? 'Editar' : 'Nueva' }} vacante | Panel Administrativo SoftCorec{% endblock %}
+{% block page_title %}{{ is_edit ? 'Editar vacante' : 'Abrir nueva vacante' }}{% endblock %}
+{% block page_subtitle %}{% endblock %}
+
+{% block topbar_actions %}
+    <a href="{{ path('app_admin_vacancies') }}" class="btn sc-btn-outline btn-sm">Volver</a>
+{% endblock %}
+
+{% block admin_content %}
+    <section class="sc-panel-card sc-form-card-narrow">
+        <div class="sc-panel-card-header">
+            <div>
+                <h2 class="sc-panel-card-title">{{ is_edit ? 'Actualizar vacante de pasantía' : 'Publicar vacante de pasantía' }}</h2>
+                <p class="sc-panel-card-subtitle mb-0">Los cambios se reflejarán automáticamente en la página pública /pasantias.</p>
+            </div>
+        </div>
+        <div class="sc-panel-card-body">
+            {{ form_start(form, { attr: { class: 'row g-3' } }) }}
+                <div class="col-12 col-md-7">
+                    {{ form_label(form.title, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.title) }}
+                    {{ form_errors(form.title) }}
+                </div>
+                <div class="col-12 col-md-5">
+                    {{ form_label(form.area, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.area) }}
+                    {{ form_errors(form.area) }}
+                </div>
+
+                <div class="col-12 col-md-4">
+                    {{ form_label(form.modality, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.modality) }}
+                    {{ form_errors(form.modality) }}
+                </div>
+                <div class="col-12 col-md-5">
+                    {{ form_label(form.schedule, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.schedule) }}
+                    {{ form_errors(form.schedule) }}
+                </div>
+                <div class="col-12 col-md-3">
+                    {{ form_label(form.duration, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.duration) }}
+                    {{ form_errors(form.duration) }}
+                </div>
+
+                <div class="col-12">
+                    {{ form_label(form.description, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.description) }}
+                    {{ form_errors(form.description) }}
+                </div>
+
+                <div class="col-12">
+                    {{ form_label(form.requirements, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.requirements) }}
+                    {{ form_errors(form.requirements) }}
+                </div>
+
+                <div class="col-12">
+                    {{ form_label(form.iesNote, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.iesNote) }}
+                    {{ form_errors(form.iesNote) }}
+                </div>
+
+                <div class="col-12 col-md-4">
+                    {{ form_label(form.sortOrder, null, { label_attr: { class: 'form-label sc-form-label' } }) }}
+                    {{ form_widget(form.sortOrder) }}
+                    {{ form_errors(form.sortOrder) }}
+                </div>
+
+                <div class="col-12 col-md-8 d-flex flex-column justify-content-end gap-2 pb-1">
+                    <div class="form-check form-switch">
+                        {{ form_widget(form.isPaid) }}
+                        {{ form_label(form.isPaid, null, { label_attr: { class: 'form-check-label sc-form-label mb-0' } }) }}
+                    </div>
+                    <div class="form-check form-switch">
+                        {{ form_widget(form.hasIesAffiliation) }}
+                        {{ form_label(form.hasIesAffiliation, null, { label_attr: { class: 'form-check-label sc-form-label mb-0' } }) }}
+                    </div>
+                    <div class="form-check form-switch">
+                        {{ form_widget(form.isActive) }}
+                        {{ form_label(form.isActive, null, { label_attr: { class: 'form-check-label sc-form-label mb-0' } }) }}
+                    </div>
+                </div>
+
+                <div class="col-12 d-flex justify-content-center gap-2 pt-3 sc-form-actions">
+                    <button type="submit" class="btn sc-btn-primary">Guardar vacante</button>
+                    <a href="{{ path('app_admin_vacancies') }}" class="btn sc-btn-outline">Cancelar</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </section>
+{% endblock %}

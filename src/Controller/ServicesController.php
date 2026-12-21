@@ -32,14 +32,31 @@ final class ServicesController extends AbstractController
         if ($request->isMethod('POST')) {
             $name = trim((string) $request->request->get('name'));
             $email = trim((string) $request->request->get('email'));
+            $service = trim((string) $request->request->get('service'));
+            $isInternship = 'pasantias' === $service;
 
             if (!empty($name) && !empty($email) && filter_var($email, \FILTER_VALIDATE_EMAIL)) {
-                $this->addFlash('success', '¡Gracias por escribirnos! Tu solicitud ha sido recibida correctamente. Un arquitecto de soluciones de SoftCorec te responderá en menos de 24 horas.');
+                $this->addFlash(
+                    'success',
+                    $isInternship
+                        ? '¡Gracias por postular! Hemos recibido tu solicitud de pasantía y revisaremos tu perfil pronto.'
+                        : '¡Gracias por escribirnos! Tu solicitud ha sido recibida correctamente. Un arquitecto de soluciones de SoftCorec te responderá en menos de 24 horas.'
+                );
             } else {
-                $this->addFlash('error', 'Por favor completa tu nombre y un correo electrónico corporativo válido.');
+                $this->addFlash(
+                    'error',
+                    $isInternship
+                        ? 'Por favor completa tu nombre y un correo electrónico válido.'
+                        : 'Por favor completa tu nombre y un correo electrónico corporativo válido.'
+                );
             }
 
-            return $this->redirectToRoute('app_services', ['_fragment' => 'formulario-contacto']);
+            $routeParams = ['_fragment' => 'formulario-contacto'];
+            if ($isInternship) {
+                $routeParams['servicio'] = 'pasantias';
+            }
+
+            return $this->redirectToRoute('app_services', $routeParams);
         }
 
         $activeProjects = $this->projectRepository->findActiveOrdered();

@@ -246,6 +246,11 @@
                                         <span class="nav-link-title">Blog</span>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link {% if app.request.attributes.get('_route') == 'app_internships' %}active{% endif %}" {% if app.request.attributes.get('_route') == 'app_internships' %}aria-current="page"{% endif %} href="{{ path('app_internships') }}">
+                                        <span class="nav-link-title">Pasantías</span>
+                                    </a>
+                                </li>
                             </ul>
 
                             <!-- Acciones Derecha: Botón Consultoría, WhatsApp e Idioma -->
@@ -343,6 +348,7 @@
                             <li><a href="{{ path('app_blog') }}" data-i18n="nav.blog">Blog</a></li>
                             <li><a href="{{ path('app_methodology') }}" data-i18n="nav.metodologia">Metodología</a></li>
                             <li><a href="{{ path('app_technology') }}" data-i18n="nav.tecnologias">Tecnologías</a></li>
+                            <li><a href="{{ path('app_internships') }}">Pasantías</a></li>
                         </ul>
                     </div>
 

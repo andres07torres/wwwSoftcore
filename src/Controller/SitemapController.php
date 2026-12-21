@@ -40,6 +40,7 @@ final class SitemapController extends AbstractController
             ['loc' => $baseUrl . $this->urlGenerator->generate('app_technology'), 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => $baseUrl . $this->urlGenerator->generate('app_case_studies'), 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . $this->urlGenerator->generate('app_blog'), 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
+            ['loc' => $baseUrl . $this->urlGenerator->generate('app_internships'), 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
         ];
 
         foreach ($this->serviceLandingCatalog->slugs() as $slug) {

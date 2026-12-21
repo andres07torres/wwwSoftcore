@@ -5,6 +5,7 @@
 
 {% block body %}
 {% set has_config = services_config is defined and services_config is not null %}
+{% set initial_internship = app.request.query.get('servicio') == 'pasantias' %}
 <!-- =========================================================================
      1. HERO SECTION - SERVICIOS
      ========================================================================= -->
@@ -72,6 +73,10 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </a>
+                </div>
+
+                <div class="text-white-50 extra-small pt-3 mt-1" data-i18n="services_page.hero_topics">
+                    Desarrollo Web &amp; Móvil · Arquitectura Cloud · Consultoría TI
                 </div>
             </div>
         </div>
@@ -681,7 +686,7 @@
 <!-- =========================================================================
      4. FORMULARIO DE CONSULTORÍA & CONTACTO
      ========================================================================= -->
-<section class="services-form-section py-5 py-lg-6 bg-light" id="formulario-contacto" aria-labelledby="services-form-title">
+<section class="services-form-section py-5 py-lg-6 bg-light" id="formulario-contacto" style="scroll-margin-top: 90px;" aria-labelledby="services-form-title">
     <div class="container">
         <div class="services-form-container cta-banner rounded-4 p-4 p-lg-5 text-white shadow-lg position-relative overflow-hidden">
             <div class="cta-bg-glow" aria-hidden="true"></div>
@@ -692,25 +697,25 @@
                     <div class="col-12 col-lg-5">
                         {% if has_config %}
                             <h2 id="services-form-title" class="h1 fw-bold mb-3 text-white">{{ services_config.contactTitle }}</h2>
-                            <p class="text-white-50 mb-4 lead fs-6">{{ services_config.contactSubtitle }}</p>
+                            <p id="services-form-subtitle" class="text-white-50 mb-4 lead fs-6">{{ services_config.contactSubtitle }}</p>
                         {% else %}
                             <h2 id="services-form-title" class="h1 fw-bold mb-3 text-white" data-i18n="services_page.form_title">
                                 ¿Tienes un proyecto desafiante en mente?
                             </h2>
-                            <p class="text-white-50 mb-4 lead fs-6" data-i18n="services_page.form_subtitle">
+                            <p id="services-form-subtitle" class="text-white-50 mb-4 lead fs-6" data-i18n="services_page.form_subtitle">
                                 Conversemos sobre tus metas tecnológicas y diseñemos juntos una arquitectura sólida, escalable y optimizada para tu negocio.
                             </p>
                         {% endif %}
 
-                        <div class="form-benefits-list mb-4">
+                                <div class="form-benefits-list mb-4">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="form-check-icon">
                                     <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                 </div>
                                 {% if has_config %}
-                                    <span class="text-white-90 small">{{ services_config.contactBenefit1 }}</span>
+                                    <span id="services-form-feat1" class="text-white-90 small">{{ services_config.contactBenefit1 }}</span>
                                 {% else %}
-                                    <span class="text-white-90 small" data-i18n="services_page.form_feat1">Respuesta técnica en menos de 24 horas</span>
+                                    <span id="services-form-feat1" class="text-white-90 small" data-i18n="services_page.form_feat1">Respuesta técnica en menos de 24 horas</span>
                                 {% endif %}
                             </div>
                             <div class="d-flex align-items-center gap-3 mb-3">
@@ -718,9 +723,9 @@
                                     <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                 </div>
                                 {% if has_config %}
-                                    <span class="text-white-90 small">{{ services_config.contactBenefit2 }}</span>
+                                    <span id="services-form-feat2" class="text-white-90 small">{{ services_config.contactBenefit2 }}</span>
                                 {% else %}
-                                    <span class="text-white-90 small" data-i18n="services_page.form_feat2">Acuerdo de confidencialidad (NDA) garantizado</span>
+                                    <span id="services-form-feat2" class="text-white-90 small" data-i18n="services_page.form_feat2">Acuerdo de confidencialidad (NDA) garantizado</span>
                                 {% endif %}
                             </div>
                             <div class="d-flex align-items-center gap-3 mb-4">
@@ -728,9 +733,9 @@
                                     <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                 </div>
                                 {% if has_config %}
-                                    <span class="text-white-90 small">{{ services_config.contactBenefit3 }}</span>
+                                    <span id="services-form-feat3" class="text-white-90 small">{{ services_config.contactBenefit3 }}</span>
                                 {% else %}
-                                    <span class="text-white-90 small" data-i18n="services_page.form_feat3">Diagnóstico preliminar sin costo ni compromiso</span>
+                                    <span id="services-form-feat3" class="text-white-90 small" data-i18n="services_page.form_feat3">Diagnóstico preliminar sin costo ni compromiso</span>
                                 {% endif %}
                             </div>
                         </div>
@@ -756,13 +761,13 @@
                     <div class="col-12 col-lg-7">
                         <div class="services-form-card bg-white text-dark rounded-4 p-4 p-md-5 shadow">
                             {% if has_config %}
-                                <h3 class="h4 fw-bold mb-1 text-navy">{{ services_config.contactFormTitle }}</h3>
-                                <p class="text-muted small mb-4">{{ services_config.contactFormSubtitle }}</p>
+                                <h3 id="services-form-card-title" class="h4 fw-bold mb-1 text-navy">{{ services_config.contactFormTitle }}</h3>
+                                <p id="services-form-card-subtitle" class="text-muted small mb-4">{{ services_config.contactFormSubtitle }}</p>
                             {% else %}
-                                <h3 class="h4 fw-bold mb-1 text-navy" data-i18n="services_page.form_card_title">
+                                <h3 id="services-form-card-title" class="h4 fw-bold mb-1 text-navy" data-i18n="services_page.form_card_title">
                                     Solicitar Asesoría Técnica
                                 </h3>
-                                <p class="text-muted small mb-4" data-i18n="services_page.form_card_subtitle">
+                                <p id="services-form-card-subtitle" class="text-muted small mb-4" data-i18n="services_page.form_card_subtitle">
                                     Completa el formulario y analizaremos tus requerimientos sin costo inicial.
                                 </p>
                             {% endif %}
@@ -807,7 +812,7 @@
                                     </div>
 
                                     <div class="col-12 col-md-6">
-                                        <label for="contact_email" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_email">
+                                        <label for="contact_email" id="contact_email_label" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_email">
                                             Correo Corporativo <span class="text-danger">*</span>
                                         </label>
                                         <input type="email" 
@@ -820,7 +825,7 @@
                                     </div>
 
                                     <div class="col-12 col-md-6">
-                                        <label for="contact_company" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_company">
+                                        <label for="contact_company" id="contact_company_label" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_company">
                                             Empresa / Organización
                                         </label>
                                         <input type="text" 
@@ -832,23 +837,56 @@
                                     </div>
 
                                     <div class="col-12 col-md-6">
-                                        <label for="contact_service" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_service">
+                                        <label for="contact_service" id="contact_service_label" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_service">
                                             Servicio de Interés <span class="text-danger">*</span>
                                         </label>
                                         <select class="form-select rounded-3" id="contact_service" name="service" required>
-                                            <option value="" selected disabled data-i18n="services_page.form_opt_select">Selecciona una opción...</option>
+                                            <option value="" {{ not initial_internship ? 'selected' }} disabled data-i18n="services_page.form_opt_select">Selecciona una opción...</option>
                                             <option value="software" data-i18n="services_page.form_opt_1">Software a Medida & APIs</option>
                                             <option value="cloud" data-i18n="services_page.form_opt_2">Cloud Architecture & DevOps</option>
                                             <option value="web-mobile" data-i18n="services_page.form_opt_3">Aplicaciones Web & Móviles</option>
                                             <option value="consultoria-it" data-i18n="services_page.form_opt_4">Consultoría & Auditoría IT</option>
                                             <option value="databases" data-i18n="services_page.form_opt_5">Bases de Datos & Rendimiento</option>
                                             <option value="seguridad" data-i18n="services_page.form_opt_6">Ciberseguridad & Hardening</option>
+                                            <option value="pasantias" {{ initial_internship ? 'selected' }}>Pasantías</option>
                                             <option value="otro" data-i18n="services_page.form_opt_other">Otro requerimiento</option>
                                         </select>
                                     </div>
 
+                                    <div id="internshipExtraFields" class="col-12 {{ initial_internship ? '' : 'd-none' }}">
+                                        <div class="row g-3">
+                                            <div class="col-12 col-md-6">
+                                                <label for="contact_portfolio" class="form-label small fw-semibold text-secondary">
+                                                    GitHub / Portafolio o CV (URL)
+                                                </label>
+                                                <input type="url"
+                                                       class="form-control rounded-3"
+                                                       id="contact_portfolio"
+                                                       name="portfolio_url"
+                                                       {{ initial_internship ? '' : 'disabled' }}
+                                                       placeholder="https://github.com/tu-usuario">
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label for="contact_availability" class="form-label small fw-semibold text-secondary">
+                                                    Disponibilidad y Modalidad <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       class="form-control rounded-3"
+                                                       id="contact_availability"
+                                                       name="availability"
+                                                       {{ initial_internship ? 'required' : 'disabled' }}
+                                                       placeholder="Ej. 20 h/semana · Remota o Híbrida">
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="alert alert-warning border-0 rounded-3 p-3 mb-0 small" role="note">
+                                                    <strong>Nota sobre pasantías:</strong> Modalidad <strong>no remunerada</strong>. Actualmente SoftCorec <strong>no cuenta con convenio vigente con IES</strong>; si necesitas validar horas académicas, consulta primero con tu institución.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="col-12">
-                                        <label for="contact_message" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_message">
+                                        <label for="contact_message" id="contact_message_label" class="form-label small fw-semibold text-secondary" data-i18n="services_page.form_lbl_message">
                                             Cuéntanos sobre tu proyecto <span class="text-danger">*</span>
                                         </label>
                                         <textarea class="form-control rounded-3" 
@@ -862,7 +900,7 @@
 
                                     <div class="col-12 mt-4 text-center">
                                         <button type="submit" class="btn btn-primary btn-submit-service rounded-pill px-4 py-2 d-inline-flex align-items-center justify-content-center gap-2">
-                                            <span data-i18n="services_page.form_btn_submit">Enviar Solicitud de Asesoría</span>
+                                            <span id="services-form-submit-label" data-i18n="services_page.form_btn_submit">Enviar Solicitud de Asesoría</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                                             </svg>
@@ -872,7 +910,7 @@
                                     <div class="col-12 text-center mt-2">
                                         <span class="text-muted extra-small d-inline-flex align-items-center gap-1">
                                             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                                            <span data-i18n="services_page.form_privacy">Tus datos están protegidos. Confidencialidad técnica garantizada.</span>
+                                            <span id="services-form-privacy-label" data-i18n="services_page.form_privacy">Tus datos están protegidos. Confidencialidad técnica garantizada.</span>
                                         </span>
                                     </div>
                                 </div>
@@ -884,4 +922,129 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    (function () {
+        function initServicesInternshipMode() {
+            const select = document.getElementById('contact_service');
+            if (!select || select.dataset.internshipBound === '1') {
+                return;
+            }
+            select.dataset.internshipBound = '1';
+
+            const extraFields = document.getElementById('internshipExtraFields');
+            const portfolioInput = document.getElementById('contact_portfolio');
+            const availabilityInput = document.getElementById('contact_availability');
+
+            const leftTitle = document.getElementById('services-form-title');
+            const leftSubtitle = document.getElementById('services-form-subtitle');
+            const feat1 = document.getElementById('services-form-feat1');
+            const feat2 = document.getElementById('services-form-feat2');
+            const feat3 = document.getElementById('services-form-feat3');
+
+            const cardTitle = document.getElementById('services-form-card-title');
+            const cardSubtitle = document.getElementById('services-form-card-subtitle');
+            const emailLabel = document.getElementById('contact_email_label');
+            const emailInput = document.getElementById('contact_email');
+            const companyLabel = document.getElementById('contact_company_label');
+            const companyInput = document.getElementById('contact_company');
+            const messageLabel = document.getElementById('contact_message_label');
+            const messageInput = document.getElementById('contact_message');
+            const submitLabel = document.getElementById('services-form-submit-label');
+            const privacyLabel = document.getElementById('services-form-privacy-label');
+
+            const defaults = {
+                leftTitle: leftTitle ? leftTitle.textContent : '',
+                leftSubtitle: leftSubtitle ? leftSubtitle.textContent : '',
+                feat1: feat1 ? feat1.textContent : '',
+                feat2: feat2 ? feat2.textContent : '',
+                feat3: feat3 ? feat3.textContent : '',
+                cardTitle: cardTitle ? cardTitle.textContent : '',
+                cardSubtitle: cardSubtitle ? cardSubtitle.textContent : '',
+                emailLabel: emailLabel ? emailLabel.innerHTML : '',
+                emailPh: emailInput ? emailInput.placeholder : '',
+                companyLabel: companyLabel ? companyLabel.innerHTML : '',
+                companyPh: companyInput ? companyInput.placeholder : '',
+                messageLabel: messageLabel ? messageLabel.innerHTML : '',
+                messagePh: messageInput ? messageInput.placeholder : '',
+                submitLabel: submitLabel ? submitLabel.textContent : '',
+                privacyLabel: privacyLabel ? privacyLabel.textContent : '',
+            };
+
+            function applyMode(isInternship) {
+                if (extraFields) {
+                    extraFields.classList.toggle('d-none', !isInternship);
+                }
+                if (portfolioInput) {
+                    portfolioInput.disabled = !isInternship;
+                }
+                if (availabilityInput) {
+                    availabilityInput.disabled = !isInternship;
+                    availabilityInput.required = isInternship;
+                }
+
+                if (isInternship) {
+                    if (leftTitle) leftTitle.textContent = '¿Buscas realizar tus pasantías en tecnología?';
+                    if (leftSubtitle) leftSubtitle.textContent = 'Postula a nuestras convocatorias abiertas y gana experiencia práctica en desarrollo de software junto a nuestro equipo.';
+                    if (feat1) feat1.textContent = 'Acompañamiento técnico y revisiones de código';
+                    if (feat2) feat2.textContent = 'Experiencia en proyectos reales (no remunerada)';
+                    if (feat3) feat3.textContent = 'Actualmente sin convenio vigente con IES';
+
+                    if (cardTitle) cardTitle.textContent = 'Postulación a Pasantías';
+                    if (cardSubtitle) cardSubtitle.textContent = 'Completa tus datos académicos, disponibilidad y enlace a tu GitHub o portafolio.';
+                    if (emailLabel) emailLabel.innerHTML = 'Correo Electrónico <span class="text-danger">*</span>';
+                    if (emailInput) emailInput.placeholder = 'tucorreo@ejemplo.com';
+                    if (companyLabel) companyLabel.innerHTML = 'Universidad / Instituto (IES) o Carrera';
+                    if (companyInput) companyInput.placeholder = 'Ej. UTMACH - Ingeniería en Software';
+                    if (messageLabel) messageLabel.innerHTML = 'Cuéntanos sobre tu perfil y motivación <span class="text-danger">*</span>';
+                    if (messageInput) messageInput.placeholder = 'Describe tus conocimientos (lenguajes, Git, SQL), área de interés y si buscas práctica libre o validación académica...';
+                    if (submitLabel) submitLabel.textContent = 'Enviar Postulación de Pasantía';
+                    if (privacyLabel) privacyLabel.textContent = 'Tus datos se usarán únicamente para evaluar tu postulación de pasantía.';
+                } else {
+                    if (leftTitle) leftTitle.textContent = defaults.leftTitle;
+                    if (leftSubtitle) leftSubtitle.textContent = defaults.leftSubtitle;
+                    if (feat1) feat1.textContent = defaults.feat1;
+                    if (feat2) feat2.textContent = defaults.feat2;
+                    if (feat3) feat3.textContent = defaults.feat3;
+
+                    if (cardTitle) cardTitle.textContent = defaults.cardTitle;
+                    if (cardSubtitle) cardSubtitle.textContent = defaults.cardSubtitle;
+                    if (emailLabel) emailLabel.innerHTML = defaults.emailLabel;
+                    if (emailInput) emailInput.placeholder = defaults.emailPh;
+                    if (companyLabel) companyLabel.innerHTML = defaults.companyLabel;
+                    if (companyInput) companyInput.placeholder = defaults.companyPh;
+                    if (messageLabel) messageLabel.innerHTML = defaults.messageLabel;
+                    if (messageInput) messageInput.placeholder = defaults.messagePh;
+                    if (submitLabel) submitLabel.textContent = defaults.submitLabel;
+                    if (privacyLabel) privacyLabel.textContent = defaults.privacyLabel;
+                }
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('servicio') === 'pasantias') {
+                select.value = 'pasantias';
+            }
+
+            applyMode(select.value === 'pasantias');
+            if (window.location.hash === '#formulario-contacto') {
+                const formSection = document.getElementById('formulario-contacto');
+                if (formSection) {
+                    const navbar = document.querySelector('.main-header .navbar');
+                    const offset = (navbar ? navbar.offsetHeight : 80) + 12;
+                    const top = formSection.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+                }
+            }
+            select.addEventListener('change', function () {
+                applyMode(select.value === 'pasantias');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initServicesInternshipMode);
+        document.addEventListener('turbo:load', initServicesInternshipMode);
+    })();
+</script>
 {% endblock %}
