@@ -22,7 +22,7 @@ final class InternshipControllerTest extends WebTestCase
 
     public function testServicesFormIncludesInternshipsOptionAndHandlesSubmission(): void
     {
-        $client = static::createClient();
+        $client = static::createClient([], ['REMOTE_ADDR' => '10.0.4.'.random_int(1, 254)]);
         $crawler = $client->request('GET', '/servicios?servicio=pasantias');
 
         $this->assertResponseIsSuccessful();

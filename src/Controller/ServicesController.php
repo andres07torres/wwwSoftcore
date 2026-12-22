@@ -13,8 +13,10 @@ use App\Service\InquiryMailer;
 use App\Service\ServiceLandingCatalog;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -30,6 +32,8 @@ final class ServicesController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly ValidatorInterface $validator,
         private readonly InquiryMailer $inquiryMailer,
+        #[Target('services_inquiry.limiter')]
+        private readonly RateLimiterFactoryInterface $servicesInquiryLimiter,
     ) {
     }
 
@@ -43,6 +47,17 @@ final class ServicesController extends AbstractController
             $routeParams = ['_fragment' => 'formulario-contacto'];
             if ($isInternship) {
                 $routeParams['servicio'] = 'pasantias';
+            }
+
+            if ('' !== trim((string) $request->request->get('website_url'))) {
+                return $this->redirectToRoute('app_services', $routeParams);
+            }
+
+            $limiter = $this->servicesInquiryLimiter->create($request->getClientIp() ?? 'anonymous');
+            if (!$limiter->consume(1)->isAccepted()) {
+                $this->addFlash('error', 'Has enviado demasiadas solicitudes en poco tiempo. Por favor espera unos minutos e inténtalo nuevamente.');
+
+                return $this->redirectToRoute('app_services', $routeParams);
             }
 
             if (!$this->isCsrfTokenValid('services_inquiry', (string) $request->request->get('_token'))) {

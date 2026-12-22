@@ -72,7 +72,7 @@ final class ServicesControllerTest extends WebTestCase
 
     public function testServicesContactFormSubmission(): void
     {
-        $client = static::createClient();
+        $client = static::createClient([], ['REMOTE_ADDR' => '10.0.1.'.random_int(1, 254)]);
         $crawler = $client->request('GET', '/servicios');
         $this->assertResponseIsSuccessful();
 
@@ -108,9 +108,69 @@ final class ServicesControllerTest extends WebTestCase
         $em->flush();
     }
 
-    public function testInternshipApplicationSubmissionSavesAndValidates(): void
+    public function testHoneypotBlocksBotSubmission(): void
     {
         $client = static::createClient();
+        $crawler = $client->request('GET', '/servicios');
+        $token = (string) $crawler->filter('#servicesInquiryForm input[name="_token"]')->attr('value');
+
+        $client->request('POST', '/servicios', [
+            '_token' => $token,
+            'website_url' => 'https://spam-bot.example.com',
+            'name' => 'Bot Spam',
+            'email' => 'bot-honeypot-test@spam.com',
+            'service' => 'cloud',
+            'message' => 'Buy cheap SEO!',
+        ]);
+
+        $this->assertResponseRedirects('/servicios#formulario-contacto');
+
+        /** @var ServiceInquiryRepository $repo */
+        $repo = static::getContainer()->get(ServiceInquiryRepository::class);
+        $this->assertNull($repo->findOneBy(['email' => 'bot-honeypot-test@spam.com']));
+    }
+
+    public function testRateLimiterBlocksExcessiveSubmissions(): void
+    {
+        $client = static::createClient([], ['REMOTE_ADDR' => '10.0.2.'.random_int(1, 254)]);
+        $crawler = $client->request('GET', '/servicios');
+        $token = (string) $crawler->filter('#servicesInquiryForm input[name="_token"]')->attr('value');
+
+        // 5 intentos permitidos (enviamos con error de validación para no persistir, igual consumen límite)
+        for ($i = 0; $i < 5; ++$i) {
+            $client->request('POST', '/servicios', [
+                '_token' => $token,
+                'name' => '',
+                'email' => 'invalid',
+                'service' => 'cloud',
+                'message' => 'Test rate limit',
+            ]);
+            $this->assertResponseRedirects('/servicios#formulario-contacto');
+            $client->followRedirect();
+        }
+
+        // 6to intento desde la misma IP debe ser bloqueado por rate limiter
+        $client->request('POST', '/servicios', [
+            '_token' => $token,
+            'name' => 'Usuario Bloqueado',
+            'email' => 'ratelimit-test@empresa.com',
+            'service' => 'cloud',
+            'message' => 'Sexto intento en menos de 15 minutos.',
+        ]);
+
+        $this->assertResponseRedirects('/servicios#formulario-contacto');
+        $client->followRedirect();
+        $this->assertSelectorExists('.alert-danger');
+        $this->assertSelectorTextContains('.alert-danger', 'demasiadas solicitudes');
+
+        /** @var ServiceInquiryRepository $repo */
+        $repo = static::getContainer()->get(ServiceInquiryRepository::class);
+        $this->assertNull($repo->findOneBy(['email' => 'ratelimit-test@empresa.com']));
+    }
+
+    public function testInternshipApplicationSubmissionSavesAndValidates(): void
+    {
+        $client = static::createClient([], ['REMOTE_ADDR' => '10.0.3.'.random_int(1, 254)]);
         $crawler = $client->request('GET', '/servicios?servicio=pasantias');
         $this->assertResponseIsSuccessful();
 
