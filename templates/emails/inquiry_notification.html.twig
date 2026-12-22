@@ -1,0 +1,90 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block email_title %}{{ inquiry.isInternship ? 'Nueva Postulación a Pasantías' : 'Nueva Solicitud de Servicio' }} · SoftCorec{% endblock %}
+
+{% block preheader %}
+    <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
+        {{ inquiry.isInternship ? 'Nueva postulación de pasantía' : 'Nueva solicitud de servicio' }} de {{ inquiry.name }} ({{ inquiry.email }}).
+    </div>
+{% endblock %}
+
+{% block header_title %}
+    {{ inquiry.isInternship ? 'Nueva Postulación a Pasantías' : 'Nueva Solicitud de Asesoría / Servicio' }}
+{% endblock %}
+
+{% block header_subtitle %}
+    <p style="margin: 6px 0 0; font-size: 13px; color: #cbd5e1;">
+        Recibida el {{ inquiry.createdAt|date('d/m/Y H:i') }} · Registro #{{ inquiry.id }}
+    </p>
+{% endblock %}
+
+{% block email_body %}
+    <div style="margin-bottom: 18px;">
+        <span style="display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; {{ inquiry.isInternship ? 'background-color: #e6f7f5; color: #008f7c;' : 'background-color: #e8f0ff; color: #0a57ff;' }}">
+            {{ inquiry.serviceLabel }}
+        </span>
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; font-size: 14px;">
+        <tr>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; width: 185px; vertical-align: top;">
+                <strong>Nombre completo:</strong>
+            </td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a; font-weight: 600;">
+                {{ inquiry.name }}
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; vertical-align: top;">
+                <strong>Correo electrónico:</strong>
+            </td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
+                <a href="mailto:{{ inquiry.email }}" style="color: #2563eb; text-decoration: none;">{{ inquiry.email }}</a>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; vertical-align: top;">
+                <strong>{{ inquiry.isInternship ? 'Universidad / Carrera:' : 'Empresa / Organización:' }}</strong>
+            </td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a;">
+                {{ inquiry.company ?: 'No especificado' }}
+            </td>
+        </tr>
+        {% if inquiry.isInternship %}
+            <tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; vertical-align: top;">
+                    <strong>GitHub / Portafolio / CV:</strong>
+                </td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9;">
+                    {% if inquiry.portfolioUrl %}
+                        <a href="{{ inquiry.portfolioUrl }}" style="color: #2563eb; text-decoration: none; word-break: break-all;">{{ inquiry.portfolioUrl }}</a>
+                    {% else %}
+                        <span style="color: #94a3b8;">No especificado</span>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; vertical-align: top;">
+                    <strong>Disponibilidad y modalidad:</strong>
+                </td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a;">
+                    {{ inquiry.availability ?: 'No especificada' }}
+                </td>
+            </tr>
+        {% endif %}
+    </table>
+
+    <div style="margin-top: 20px; padding: 16px 18px; background-color: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 8px;">
+            {{ inquiry.isInternship ? 'Perfil y motivación' : 'Descripción del proyecto' }}
+        </div>
+        <div style="font-size: 14px; line-height: 1.6; color: #0f172a; white-space: pre-line;">{{ inquiry.message }}</div>
+    </div>
+
+    <div style="margin-top: 24px; text-align: center;">
+        <a href="mailto:{{ inquiry.email }}?subject={{ ('Re: ' ~ (inquiry.isInternship ? 'Postulación a Pasantías SoftCorec' : 'Solicitud ' ~ inquiry.serviceLabel))|url_encode }}"
+           style="display: inline-block; background-color: #0a57ff; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 24px; border-radius: 999px;">
+            Responder a {{ inquiry.name }}
+        </a>
+    </div>
+{% endblock %}

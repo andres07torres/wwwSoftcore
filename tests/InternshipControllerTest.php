@@ -2,6 +2,9 @@
 
 namespace App\Tests;
 
+use App\Entity\ServiceInquiry;
+use App\Repository\ServiceInquiryRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class InternshipControllerTest extends WebTestCase
@@ -20,7 +23,7 @@ final class InternshipControllerTest extends WebTestCase
     public function testServicesFormIncludesInternshipsOptionAndHandlesSubmission(): void
     {
         $client = static::createClient();
-        $crawler = $client->request('GET', '/servicios');
+        $crawler = $client->request('GET', '/servicios?servicio=pasantias');
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('#contact_service option[value="pasantias"]');
@@ -30,6 +33,7 @@ final class InternshipControllerTest extends WebTestCase
             'email' => 'ana.perez@example.com',
             'company' => 'UTMACH - Ingeniería en Software',
             'service' => 'pasantias',
+            'availability' => '20 h/semana · Remota',
             'message' => 'Busco pasantía en desarrollo web con Symfony y React.',
         ]);
         $client->submit($form);
@@ -37,5 +41,16 @@ final class InternshipControllerTest extends WebTestCase
         $this->assertResponseRedirects('/servicios?servicio=pasantias#formulario-contacto');
         $client->followRedirect();
         $this->assertSelectorTextContains('.services-form-card .alert-success', 'solicitud de pasantía');
+
+        $container = static::getContainer();
+        /** @var ServiceInquiryRepository $repo */
+        $repo = $container->get(ServiceInquiryRepository::class);
+        /** @var EntityManagerInterface $em */
+        $em = $container->get(EntityManagerInterface::class);
+        $saved = $repo->findOneBy(['email' => 'ana.perez@example.com']);
+        if (null !== $saved) {
+            $em->remove($saved);
+            $em->flush();
+        }
     }
 }

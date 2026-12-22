@@ -2,6 +2,9 @@
 
 namespace App\Tests;
 
+use App\Entity\ServiceInquiry;
+use App\Repository\ServiceInquiryRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class ServicesControllerTest extends WebTestCase
@@ -70,12 +73,18 @@ final class ServicesControllerTest extends WebTestCase
     public function testServicesContactFormSubmission(): void
     {
         $client = static::createClient();
+        $crawler = $client->request('GET', '/servicios');
+        $this->assertResponseIsSuccessful();
+
+        $token = (string) $crawler->filter('#servicesInquiryForm input[name="_token"]')->attr('value');
+
         $client->request('POST', '/servicios', [
+            '_token' => $token,
             'name' => 'Carlos Torres',
-            'email' => 'carlos@empresa.com',
+            'email' => 'carlos-service-test@empresa.com',
             'company' => 'Tech Corp',
             'service' => 'cloud',
-            'message' => 'Necesitamos migrar nuestra arquitectura a Kubernetes y optimizar pipelines CI/CD.'
+            'message' => 'Necesitamos migrar nuestra arquitectura a Kubernetes y optimizar pipelines CI/CD.',
         ]);
 
         $this->assertResponseRedirects('/servicios#formulario-contacto');
@@ -83,6 +92,81 @@ final class ServicesControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('.alert-success');
         $this->assertSelectorTextContains('.alert-success', '¡Gracias por escribirnos!');
+
+        $container = static::getContainer();
+        /** @var ServiceInquiryRepository $repo */
+        $repo = $container->get(ServiceInquiryRepository::class);
+        /** @var EntityManagerInterface $em */
+        $em = $container->get(EntityManagerInterface::class);
+
+        $saved = $repo->findOneBy(['email' => 'carlos-service-test@empresa.com']);
+        $this->assertInstanceOf(ServiceInquiry::class, $saved);
+        $this->assertSame('cloud', $saved->getService());
+        $this->assertFalse($saved->isInternship());
+
+        $em->remove($saved);
+        $em->flush();
+    }
+
+    public function testInternshipApplicationSubmissionSavesAndValidates(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/servicios?servicio=pasantias');
+        $this->assertResponseIsSuccessful();
+
+        $token = (string) $crawler->filter('#servicesInquiryForm input[name="_token"]')->attr('value');
+
+        // 1. Sin disponibilidad debe fallar validación
+        $client->request('POST', '/servicios', [
+            '_token' => $token,
+            'name' => 'Ana Postulante',
+            'email' => 'ana-pasantia-test@utmachala.edu.ec',
+            'company' => 'UTMACH - Ingeniería en Software',
+            'service' => 'pasantias',
+            'portfolio_url' => 'https://github.com/anapostulante',
+            'availability' => '',
+            'message' => 'Conocimientos en PHP, Symfony, Git y SQL.',
+        ]);
+
+        $this->assertResponseRedirects('/servicios?servicio=pasantias#formulario-contacto');
+        $client->followRedirect();
+        $this->assertSelectorExists('.alert-danger');
+
+        // 2. Envío completo válido debe persistir
+        $crawler = $client->request('GET', '/servicios?servicio=pasantias');
+        $token = (string) $crawler->filter('#servicesInquiryForm input[name="_token"]')->attr('value');
+
+        $client->request('POST', '/servicios', [
+            '_token' => $token,
+            'name' => 'Ana Postulante',
+            'email' => 'ana-pasantia-test@utmachala.edu.ec',
+            'company' => 'UTMACH - Ingeniería en Software',
+            'service' => 'pasantias',
+            'portfolio_url' => 'https://github.com/anapostulante',
+            'availability' => '20 h/semana · Remota',
+            'message' => 'Conocimientos en PHP, Symfony, Git y SQL.',
+        ]);
+
+        $this->assertResponseRedirects('/servicios?servicio=pasantias#formulario-contacto');
+        $client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('.alert-success');
+        $this->assertSelectorTextContains('.alert-success', '¡Gracias por postular!');
+
+        $container = static::getContainer();
+        /** @var ServiceInquiryRepository $repo */
+        $repo = $container->get(ServiceInquiryRepository::class);
+        /** @var EntityManagerInterface $em */
+        $em = $container->get(EntityManagerInterface::class);
+
+        $saved = $repo->findOneBy(['email' => 'ana-pasantia-test@utmachala.edu.ec']);
+        $this->assertInstanceOf(ServiceInquiry::class, $saved);
+        $this->assertTrue($saved->isInternship());
+        $this->assertSame('https://github.com/anapostulante', $saved->getPortfolioUrl());
+        $this->assertSame('20 h/semana · Remota', $saved->getAvailability());
+
+        $em->remove($saved);
+        $em->flush();
     }
 
     public function testServicesSpanishAliasRouteWorks(): void

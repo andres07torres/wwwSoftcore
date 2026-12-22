@@ -2,17 +2,21 @@
 
 namespace App\Controller;
 
+use App\Entity\ServiceInquiry;
 use App\Entity\ServiceProject;
 use App\Repository\ServiceCatalogItemRepository;
 use App\Repository\ServiceProjectRepository;
 use App\Repository\ServicesPageConfigRepository;
 use App\Repository\ServiceWorkflowStepRepository;
 use App\Service\CaseStudyCatalog;
+use App\Service\InquiryMailer;
 use App\Service\ServiceLandingCatalog;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class ServicesController extends AbstractController
 {
@@ -23,6 +27,9 @@ final class ServicesController extends AbstractController
         private readonly ServiceWorkflowStepRepository $workflowRepository,
         private readonly ServiceLandingCatalog $serviceLandingCatalog,
         private readonly CaseStudyCatalog $caseStudyCatalog,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly ValidatorInterface $validator,
+        private readonly InquiryMailer $inquiryMailer,
     ) {
     }
 
@@ -30,31 +37,51 @@ final class ServicesController extends AbstractController
     public function index(Request $request): Response
     {
         if ($request->isMethod('POST')) {
-            $name = trim((string) $request->request->get('name'));
-            $email = trim((string) $request->request->get('email'));
             $service = trim((string) $request->request->get('service'));
             $isInternship = 'pasantias' === $service;
-
-            if (!empty($name) && !empty($email) && filter_var($email, \FILTER_VALIDATE_EMAIL)) {
-                $this->addFlash(
-                    'success',
-                    $isInternship
-                        ? '¡Gracias por postular! Hemos recibido tu solicitud de pasantía y revisaremos tu perfil pronto.'
-                        : '¡Gracias por escribirnos! Tu solicitud ha sido recibida correctamente. Un arquitecto de soluciones de SoftCorec te responderá en menos de 24 horas.'
-                );
-            } else {
-                $this->addFlash(
-                    'error',
-                    $isInternship
-                        ? 'Por favor completa tu nombre y un correo electrónico válido.'
-                        : 'Por favor completa tu nombre y un correo electrónico corporativo válido.'
-                );
-            }
 
             $routeParams = ['_fragment' => 'formulario-contacto'];
             if ($isInternship) {
                 $routeParams['servicio'] = 'pasantias';
             }
+
+            if (!$this->isCsrfTokenValid('services_inquiry', (string) $request->request->get('_token'))) {
+                $this->addFlash('error', 'La sesión del formulario expiró. Por favor recarga la página e inténtalo de nuevo.');
+
+                return $this->redirectToRoute('app_services', $routeParams);
+            }
+
+            $company = trim((string) $request->request->get('company'));
+            $portfolioUrl = trim((string) $request->request->get('portfolio_url'));
+            $availability = trim((string) $request->request->get('availability'));
+
+            $inquiry = (new ServiceInquiry())
+                ->setName(trim((string) $request->request->get('name')))
+                ->setEmail(trim((string) $request->request->get('email')))
+                ->setCompany('' !== $company ? $company : null)
+                ->setService($service)
+                ->setPortfolioUrl($isInternship && '' !== $portfolioUrl ? $portfolioUrl : null)
+                ->setAvailability($isInternship && '' !== $availability ? $availability : null)
+                ->setMessage(trim((string) $request->request->get('message')));
+
+            $violations = $this->validator->validate($inquiry);
+
+            if (count($violations) > 0) {
+                $this->addFlash('error', (string) $violations->get(0)->getMessage());
+
+                return $this->redirectToRoute('app_services', $routeParams);
+            }
+
+            $this->entityManager->persist($inquiry);
+            $this->entityManager->flush();
+            $this->inquiryMailer->sendNotification($inquiry);
+
+            $this->addFlash(
+                'success',
+                $isInternship
+                    ? '¡Gracias por postular! Hemos recibido tu solicitud de pasantía y revisaremos tu perfil pronto.'
+                    : '¡Gracias por escribirnos! Tu solicitud ha sido recibida correctamente. Un arquitecto de soluciones de SoftCorec te responderá en menos de 24 horas.'
+            );
 
             return $this->redirectToRoute('app_services', $routeParams);
         }
