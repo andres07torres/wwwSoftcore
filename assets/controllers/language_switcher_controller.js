@@ -354,6 +354,7 @@ const translations = {
         // Navegación adicional y Footer
         'nav.casos_exito': 'Casos de Éxito',
         'nav.blog': 'Blog',
+        'nav.pasantias': 'Pasantías',
         'footer.locations': 'Machala · Guayaquil · Quito · Cobertura remota en toda Latinoamérica.',
 
         // Blog
@@ -452,7 +453,35 @@ const translations = {
         'terms_page.s6_p1': 'SoftCorec podrá actualizar estos Términos y Condiciones cuando sea necesario para reflejar mejoras en sus servicios o cambios normativos. Los presentes términos se interpretan conforme a las leyes de la República del Ecuador. Para consultas legales o comerciales puedes escribirnos desde el formulario de contacto o al teléfono <strong>+593 98 096 9553</strong>.',
         'terms_page.aside_title': '¿Necesitas más información?',
         'terms_page.aside_desc': 'Consulta también nuestra política de tratamiento de datos o escríbenos directamente para coordinar una consultoría técnica.',
-        'terms_page.btn_privacy': 'Ver Política de Privacidad'
+        'terms_page.btn_privacy': 'Ver Política de Privacidad',
+
+        // Pasantías
+        'internships_page.hero_badge_empty': 'Programa de Pasantías',
+        'internships_page.hero_title': 'Pasantías en <span class="text-gradient-light">SoftCorec</span>',
+        'internships_page.hero_subtitle': 'Espacios formativos para adquirir experiencia práctica en proyectos reales junto a nuestro equipo de ingeniería.',
+        'internships_page.hero_btn': 'Ver vacantes disponibles',
+        'internships_page.hero_topics': 'Convocatoria abierta · Experiencia práctica · Mentoría técnica',
+        'internships_page.empty_badge': 'Sin vacantes activas',
+        'internships_page.empty_title': 'Por el momento no hay vacantes de pasantías abiertas',
+        'internships_page.empty_desc': 'Cuando abramos nuevas convocatorias desde nuestro equipo, aparecerán listadas aquí con sus requisitos, modalidad y condiciones. Si deseas dejarnos tu hoja de vida para futuras oportunidades, puedes escribirnos mediante el formulario de contacto.',
+        'internships_page.empty_btn_cv': 'Enviar hoja de vida',
+        'internships_page.btn_home': 'Volver al inicio',
+        'internships_page.badge_open': 'Convocatoria Abierta',
+        'internships_page.badge_paid': 'Remunerada',
+        'internships_page.badge_unpaid': 'No remunerada',
+        'internships_page.badge_iess': 'Con afiliación IESS',
+        'internships_page.badge_no_iess': 'Sin afiliación al IESS',
+        'internships_page.lbl_modality': 'Modalidad',
+        'internships_page.lbl_schedule': 'Horario',
+        'internships_page.lbl_duration': 'Duración',
+        'internships_page.lbl_desc': 'Descripción y aprendizaje',
+        'internships_page.lbl_reqs': 'Requisitos',
+        'internships_page.btn_apply': 'Postular a esta vacante',
+        'internships_page.btn_whatsapp': 'Consultar por WhatsApp',
+        'internships_page.aside_badge': 'Información de Postulación',
+        'internships_page.aside_title': '¿Cómo aplicar?',
+        'internships_page.aside_desc': 'Envíanos tu Hoja de Vida (CV), enlace a GitHub o portafolio (si tienes) y tu disponibilidad horaria.',
+        'internships_page.aside_btn_form': 'Ir al formulario de contacto'
     },
     en: {
         // Navbar
@@ -807,6 +836,7 @@ const translations = {
         // Additional Navigation & Footer
         'nav.casos_exito': 'Case Studies',
         'nav.blog': 'Blog',
+        'nav.pasantias': 'Internships',
         'footer.locations': 'Machala · Guayaquil · Quito · Remote coverage across Latin America.',
 
         // Blog
@@ -905,7 +935,35 @@ const translations = {
         'terms_page.s6_p1': 'SoftCorec may update these Terms & Conditions when necessary to reflect service improvements or regulatory changes. These terms are governed by the laws of the Republic of Ecuador. For legal or commercial inquiries, reach out via our contact form or call <strong>+593 98 096 9553</strong>.',
         'terms_page.aside_title': 'Need more information?',
         'terms_page.aside_desc': 'You can also review our data privacy policy or write to us directly to schedule a technical consultation.',
-        'terms_page.btn_privacy': 'View Privacy Policy'
+        'terms_page.btn_privacy': 'View Privacy Policy',
+
+        // Internships
+        'internships_page.hero_badge_empty': 'Internship Program',
+        'internships_page.hero_title': 'Internships at <span class="text-gradient-light">SoftCorec</span>',
+        'internships_page.hero_subtitle': 'Training opportunities to gain hands-on experience on real projects alongside our engineering team.',
+        'internships_page.hero_btn': 'View available openings',
+        'internships_page.hero_topics': 'Open call · Hands-on experience · Technical mentorship',
+        'internships_page.empty_badge': 'No active openings',
+        'internships_page.empty_title': 'There are currently no open internship positions',
+        'internships_page.empty_desc': 'When our team opens new calls, they will be listed here with their requirements, modality, and conditions. If you would like to share your resume for future opportunities, you can contact us through the form.',
+        'internships_page.empty_btn_cv': 'Send resume',
+        'internships_page.btn_home': 'Back to home',
+        'internships_page.badge_open': 'Open Call',
+        'internships_page.badge_paid': 'Paid',
+        'internships_page.badge_unpaid': 'Unpaid',
+        'internships_page.badge_iess': 'With IESS affiliation',
+        'internships_page.badge_no_iess': 'No IESS affiliation',
+        'internships_page.lbl_modality': 'Modality',
+        'internships_page.lbl_schedule': 'Schedule',
+        'internships_page.lbl_duration': 'Duration',
+        'internships_page.lbl_desc': 'Description & learning',
+        'internships_page.lbl_reqs': 'Requirements',
+        'internships_page.btn_apply': 'Apply for this position',
+        'internships_page.btn_whatsapp': 'Ask via WhatsApp',
+        'internships_page.aside_badge': 'Application Information',
+        'internships_page.aside_title': 'How to apply?',
+        'internships_page.aside_desc': 'Send us your Resume (CV), GitHub or portfolio link (if available), and your schedule availability.',
+        'internships_page.aside_btn_form': 'Go to contact form'
     }
 };
 

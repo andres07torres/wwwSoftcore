@@ -248,7 +248,7 @@
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link {% if app.request.attributes.get('_route') == 'app_internships' %}active{% endif %}" {% if app.request.attributes.get('_route') == 'app_internships' %}aria-current="page"{% endif %} href="{{ path('app_internships') }}">
-                                        <span class="nav-link-title">Pasantías</span>
+                                        <span class="nav-link-title" data-i18n="nav.pasantias">Pasantías</span>
                                     </a>
                                 </li>
                             </ul>
@@ -348,7 +348,7 @@
                             <li><a href="{{ path('app_blog') }}" data-i18n="nav.blog">Blog</a></li>
                             <li><a href="{{ path('app_methodology') }}" data-i18n="nav.metodologia">Metodología</a></li>
                             <li><a href="{{ path('app_technology') }}" data-i18n="nav.tecnologias">Tecnologías</a></li>
-                            <li><a href="{{ path('app_internships') }}">Pasantías</a></li>
+                            <li><a href="{{ path('app_internships') }}" data-i18n="nav.pasantias">Pasantías</a></li>
                         </ul>
                     </div>
 
