@@ -61,75 +61,93 @@
                         </div>
                     </div>
                 {% else %}
-                    <div class="d-flex flex-column gap-4">
+                    <div class="accordion d-flex flex-column gap-3" id="vacanciesAccordion">
                         {% for vacancy in vacancies %}
-                            <section class="card border-0 shadow-sm rounded-4 p-4 p-lg-5 bg-white" aria-labelledby="vacancy-title-{{ vacancy.id }}">
-                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                                    <span class="service-category-badge">{{ vacancy.area }}</span>
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <span class="badge rounded-pill text-bg-success" data-i18n="internships_page.badge_open">Convocatoria Abierta</span>
-                                        {% if vacancy.isPaid %}
-                                            <span class="badge rounded-pill text-bg-primary" data-i18n="internships_page.badge_paid">Remunerada</span>
-                                        {% else %}
-                                            <span class="badge rounded-pill text-bg-secondary" data-i18n="internships_page.badge_unpaid">No remunerada</span>
+                            <section class="accordion-item border-0 shadow-sm rounded-4 bg-white overflow-hidden" aria-labelledby="vacancy-title-{{ vacancy.id }}">
+                                <h2 class="accordion-header" id="vacancy-title-{{ vacancy.id }}">
+                                    <button class="accordion-button collapsed bg-white p-4 shadow-none align-items-start"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#vacancy-collapse-{{ vacancy.id }}"
+                                            aria-expanded="false"
+                                            aria-controls="vacancy-collapse-{{ vacancy.id }}">
+                                        <div class="w-100 pe-3">
+                                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                                <span class="service-category-badge">{{ vacancy.area }}</span>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <span class="badge rounded-pill text-bg-success" data-i18n="internships_page.badge_open">Convocatoria Abierta</span>
+                                                    {% if vacancy.isPaid %}
+                                                        <span class="badge rounded-pill text-bg-primary" data-i18n="internships_page.badge_paid">Remunerada</span>
+                                                    {% else %}
+                                                        <span class="badge rounded-pill text-bg-secondary" data-i18n="internships_page.badge_unpaid">No remunerada</span>
+                                                    {% endif %}
+                                                    {% if vacancy.hasIesAffiliation %}
+                                                        <span class="badge rounded-pill text-bg-info" data-i18n="internships_page.badge_iess">Con afiliación IESS</span>
+                                                    {% else %}
+                                                        <span class="badge rounded-pill text-bg-warning" data-i18n="internships_page.badge_no_iess">Sin afiliación al IESS</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <span class="h4 fw-bold text-dark d-block mb-1">{{ vacancy.title }}</span>
+                                            <span class="small text-muted fw-normal d-block">{{ vacancy.modality }} · {{ vacancy.duration }}</span>
+                                        </div>
+                                    </button>
+                                </h2>
+
+                                <div id="vacancy-collapse-{{ vacancy.id }}"
+                                     class="accordion-collapse collapse"
+                                     aria-labelledby="vacancy-title-{{ vacancy.id }}"
+                                     data-bs-parent="#vacanciesAccordion">
+                                    <div class="accordion-body p-4 pt-3 border-top">
+                                        <div class="row g-2 mb-4">
+                                            <div class="col-12 col-sm-4">
+                                                <div class="bg-light rounded-3 p-3 h-100">
+                                                    <div class="extra-small text-muted" data-i18n="internships_page.lbl_modality">Modalidad</div>
+                                                    <div class="small fw-semibold">{{ vacancy.modality }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-4">
+                                                <div class="bg-light rounded-3 p-3 h-100">
+                                                    <div class="extra-small text-muted" data-i18n="internships_page.lbl_schedule">Horario</div>
+                                                    <div class="small fw-semibold">{{ vacancy.schedule }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-4">
+                                                <div class="bg-light rounded-3 p-3 h-100">
+                                                    <div class="extra-small text-muted" data-i18n="internships_page.lbl_duration">Duración</div>
+                                                    <div class="small fw-semibold">{{ vacancy.duration }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <h3 class="h6 fw-bold mb-2" data-i18n="internships_page.lbl_desc">Descripción y aprendizaje</h3>
+                                        <p class="text-muted lh-lg mb-4">{{ vacancy.description|nl2br }}</p>
+
+                                        {% set req_items = vacancy.requirementsList %}
+                                        {% if req_items is not empty %}
+                                            <h3 class="h6 fw-bold mb-2" data-i18n="internships_page.lbl_reqs">Requisitos</h3>
+                                            <ul class="list-unstyled seo-check-list mb-4">
+                                                {% for item in req_items %}
+                                                    <li class="d-flex align-items-start gap-2 mb-2">
+                                                        <span class="seo-bullet-dot mt-1" aria-hidden="true"></span>
+                                                        <span class="text-muted lh-base">{{ item }}</span>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
                                         {% endif %}
-                                        {% if vacancy.hasIesAffiliation %}
-                                            <span class="badge rounded-pill text-bg-info" data-i18n="internships_page.badge_iess">Con afiliación IESS</span>
-                                        {% else %}
-                                            <span class="badge rounded-pill text-bg-warning" data-i18n="internships_page.badge_no_iess">Sin afiliación al IESS</span>
-                                        {% endif %}
-                                    </div>
-                                </div>
 
-                                <h2 id="vacancy-title-{{ vacancy.id }}" class="h3 fw-bold mb-3">{{ vacancy.title }}</h2>
-
-                                <div class="row g-2 mb-4">
-                                    <div class="col-12 col-sm-4">
-                                        <div class="bg-light rounded-3 p-3 h-100">
-                                            <div class="extra-small text-muted" data-i18n="internships_page.lbl_modality">Modalidad</div>
-                                            <div class="small fw-semibold">{{ vacancy.modality }}</div>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-primary rounded-pill px-4" data-i18n="internships_page.btn_apply">
+                                                Postular a esta vacante
+                                            </a>
+                                            {% if social_links.whatsappActive %}
+                                                {% set wa_vacancy_msg = 'Hola SoftCorec, estoy interesado en la vacante de pasantía: ' ~ vacancy.title %}
+                                                <a href="{{ wa_base ~ '?text=' ~ wa_vacancy_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill px-4" data-i18n="internships_page.btn_whatsapp">
+                                                    Consultar por WhatsApp
+                                                </a>
+                                            {% endif %}
                                         </div>
                                     </div>
-                                    <div class="col-12 col-sm-4">
-                                        <div class="bg-light rounded-3 p-3 h-100">
-                                            <div class="extra-small text-muted" data-i18n="internships_page.lbl_schedule">Horario</div>
-                                            <div class="small fw-semibold">{{ vacancy.schedule }}</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-sm-4">
-                                        <div class="bg-light rounded-3 p-3 h-100">
-                                            <div class="extra-small text-muted" data-i18n="internships_page.lbl_duration">Duración</div>
-                                            <div class="small fw-semibold">{{ vacancy.duration }}</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h3 class="h6 fw-bold mb-2" data-i18n="internships_page.lbl_desc">Descripción y aprendizaje</h3>
-                                <p class="text-muted lh-lg mb-4">{{ vacancy.description|nl2br }}</p>
-
-                                {% set req_items = vacancy.requirementsList %}
-                                {% if req_items is not empty %}
-                                    <h3 class="h6 fw-bold mb-2" data-i18n="internships_page.lbl_reqs">Requisitos</h3>
-                                    <ul class="list-unstyled seo-check-list mb-4">
-                                        {% for item in req_items %}
-                                            <li class="d-flex align-items-start gap-2 mb-2">
-                                                <span class="seo-bullet-dot mt-1" aria-hidden="true"></span>
-                                                <span class="text-muted lh-base">{{ item }}</span>
-                                            </li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-primary rounded-pill px-4" data-i18n="internships_page.btn_apply">
-                                        Postular a esta vacante
-                                    </a>
-                                    {% if social_links.whatsappActive %}
-                                        {% set wa_vacancy_msg = 'Hola SoftCorec, estoy interesado en la vacante de pasantía: ' ~ vacancy.title %}
-                                        <a href="{{ wa_base ~ '?text=' ~ wa_vacancy_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill px-4" data-i18n="internships_page.btn_whatsapp">
-                                            Consultar por WhatsApp
-                                        </a>
-                                    {% endif %}
                                 </div>
                             </section>
                         {% endfor %}
