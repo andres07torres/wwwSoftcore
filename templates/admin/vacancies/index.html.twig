@@ -57,7 +57,7 @@
         <div class="sc-panel-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div>
                 <h2 class="sc-panel-card-title">Listado de convocatorias</h2>
-                <p class="sc-panel-card-subtitle mb-0">Gestiona la disponibilidad, modalidad, remuneración y estado de convenio IES.</p>
+                <p class="sc-panel-card-subtitle mb-0">Gestiona la disponibilidad, modalidad, remuneración y estado de afiliación al IESS.</p>
             </div>
         </div>
         <div class="sc-panel-card-body">
@@ -100,9 +100,9 @@
                                             {% endif %}
 
                                             {% if vacancy.hasIesAffiliation %}
-                                                <span class="badge text-bg-info">Con convenio IES</span>
+                                                <span class="badge text-bg-info">Con afiliación IESS</span>
                                             {% else %}
-                                                <span class="badge text-bg-warning">Sin convenio IES</span>
+                                                <span class="badge text-bg-warning">Sin afiliación IESS</span>
                                             {% endif %}
                                         </div>
                                     </td>

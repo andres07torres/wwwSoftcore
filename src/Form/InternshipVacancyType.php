@@ -71,7 +71,7 @@ final class InternshipVacancyType extends AbstractType
                 ],
             ])
             ->add('iesNote', TextareaType::class, [
-                'label' => 'Nota sobre convenio / afiliación IES',
+                'label' => 'Nota sobre afiliación al IESS',
                 'attr' => [
                     'class' => 'form-control sc-form-control',
                     'rows' => 3,
@@ -83,7 +83,7 @@ final class InternshipVacancyType extends AbstractType
                 'attr' => ['class' => 'form-check-input'],
             ])
             ->add('hasIesAffiliation', CheckboxType::class, [
-                'label' => 'Cuenta con convenio/afiliación IES vigente',
+                'label' => 'Cuenta con afiliación al IESS',
                 'required' => false,
                 'attr' => ['class' => 'form-check-input'],
             ])

@@ -86,7 +86,7 @@ final class AdminVacancyControllerTest extends WebTestCase
             $this->assertResponseIsSuccessful();
             $this->assertSelectorTextContains('#vacantes-disponibles', 'Pasante Desarrollador de Software (Test)');
             $this->assertSelectorTextContains('#vacantes-disponibles', 'No remunerada');
-            $this->assertSelectorTextContains('#vacantes-disponibles', 'Sin convenio IES vigente');
+            $this->assertSelectorTextContains('#vacantes-disponibles', 'Sin afiliación al IESS');
 
             // 3. Cerrar la vacante desde /admin/vacantes
             $crawler = $client->request('GET', '/admin/vacantes');

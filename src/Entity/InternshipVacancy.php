@@ -18,7 +18,7 @@ class InternshipVacancy
         'Presencial' => 'Presencial',
     ];
 
-    public const DEFAULT_IES_NOTE = 'Actualmente SoftCorec aún no cuenta con convenio o afiliación formal vigente con Instituciones de Educación Superior (IES). Si necesitas validar horas académicas, consulta previamente con tu institución si aceptan carta de aceptación y certificado directo de la empresa, o postula como práctica extracurricular.';
+    public const DEFAULT_IES_NOTE = 'Actualmente SoftCorec aún no cuenta con afiliación al IESS (Instituto Ecuatoriano de Seguridad Social) para pasantías.';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
