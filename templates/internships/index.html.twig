@@ -42,7 +42,7 @@
 
 <article class="py-5 py-lg-6 bg-white" id="vacantes-disponibles">
     <div class="container">
-        <div class="row g-5">
+        <div class="row gy-4 gy-lg-5 gx-4 gx-lg-5">
             <div class="col-12 col-lg-8">
                 {% if vacancies is empty %}
                     <div class="card border-0 shadow-sm rounded-4 p-4 p-lg-5 bg-light text-center">
@@ -52,11 +52,17 @@
                             Cuando abramos nuevas convocatorias desde nuestro equipo, aparecerán listadas aquí con sus requisitos, modalidad y condiciones. Si deseas dejarnos tu hoja de vida para futuras oportunidades, puedes escribirnos mediante el formulario de contacto.
                         </p>
                         <div class="d-flex flex-wrap justify-content-center gap-2">
-                            <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-primary rounded-pill px-4" data-i18n="internships_page.empty_btn_cv">
-                                Enviar hoja de vida
+                            <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-sc-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                <span data-i18n="internships_page.empty_btn_cv">Enviar hoja de vida</span>
                             </a>
-                            <a href="{{ path('app_home') }}" class="btn btn-outline-primary rounded-pill px-4" data-i18n="internships_page.btn_home">
-                                Volver al inicio
+                            <a href="{{ path('app_home') }}" class="btn btn-sc-outline">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                                </svg>
+                                <span data-i18n="internships_page.btn_home">Volver al inicio</span>
                             </a>
                         </div>
                     </div>
@@ -137,13 +143,19 @@
                                         {% endif %}
 
                                         <div class="d-flex flex-wrap gap-2">
-                                            <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-primary rounded-pill px-4" data-i18n="internships_page.btn_apply">
-                                                Postular a esta vacante
+                                            <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-sc-primary">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                                </svg>
+                                                <span data-i18n="internships_page.btn_apply">Postular a esta vacante</span>
                                             </a>
                                             {% if social_links.whatsappActive %}
                                                 {% set wa_vacancy_msg = 'Hola SoftCorec, estoy interesado en la vacante de pasantía: ' ~ vacancy.title %}
-                                                <a href="{{ wa_base ~ '?text=' ~ wa_vacancy_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill px-4" data-i18n="internships_page.btn_whatsapp">
-                                                    Consultar por WhatsApp
+                                                <a href="{{ wa_base ~ '?text=' ~ wa_vacancy_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-sc-whatsapp">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 00-3.48-8.413z"/>
+                                                    </svg>
+                                                    <span data-i18n="internships_page.btn_whatsapp">Consultar por WhatsApp</span>
                                                 </a>
                                             {% endif %}
                                         </div>
@@ -162,18 +174,29 @@
                     <p class="small text-muted mb-3" data-i18n="internships_page.aside_desc">
                         Envíanos tu Hoja de Vida (CV), enlace a GitHub o portafolio (si tienes) y tu disponibilidad horaria.
                     </p>
-                    <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-primary rounded-pill w-100 mb-2" data-i18n="internships_page.aside_btn_form">
-                        Ir al formulario de contacto
-                    </a>
-                    {% if social_links.whatsappActive %}
-                        {% set wa_sidebar_msg = 'Hola SoftCorec, estoy interesado en postular a las pasantías' %}
-                        <a href="{{ wa_base ~ '?text=' ~ wa_sidebar_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success rounded-pill w-100 mb-2" data-i18n="internships_page.btn_whatsapp">
-                            Consultar por WhatsApp
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('app_services', {'servicio': 'pasantias'}) }}#formulario-contacto" class="btn btn-sc-primary w-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span data-i18n="internships_page.aside_btn_form">Ir al formulario de contacto</span>
                         </a>
-                    {% endif %}
-                    <a href="{{ path('app_home') }}" class="btn btn-outline-primary rounded-pill w-100" data-i18n="internships_page.btn_home">
-                        Volver al inicio
-                    </a>
+                        {% if social_links.whatsappActive %}
+                            {% set wa_sidebar_msg = 'Hola SoftCorec, estoy interesado en postular a las pasantías' %}
+                            <a href="{{ wa_base ~ '?text=' ~ wa_sidebar_msg|url_encode }}" target="_blank" rel="noopener noreferrer" class="btn btn-sc-whatsapp w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 00-3.48-8.413z"/>
+                                </svg>
+                                <span data-i18n="internships_page.btn_whatsapp">Consultar por WhatsApp</span>
+                            </a>
+                        {% endif %}
+                        <a href="{{ path('app_home') }}" class="btn btn-sc-ghost w-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                            </svg>
+                            <span data-i18n="internships_page.btn_home">Volver al inicio</span>
+                        </a>
+                    </div>
                 </div>
             </aside>
         </div>
