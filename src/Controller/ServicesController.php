@@ -5,11 +5,13 @@ namespace App\Controller;
 use App\Entity\ServiceInquiry;
 use App\Entity\ServiceProject;
 use App\Repository\ServiceCatalogItemRepository;
+use App\Repository\ServiceInquiryRepository;
 use App\Repository\ServiceProjectRepository;
 use App\Repository\ServicesPageConfigRepository;
 use App\Repository\ServiceWorkflowStepRepository;
 use App\Service\CaseStudyCatalog;
 use App\Service\InquiryMailer;
+use App\Service\InquirySpamGuard;
 use App\Service\ServiceLandingCatalog;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -30,8 +32,10 @@ final class ServicesController extends AbstractController
         private readonly ServiceLandingCatalog $serviceLandingCatalog,
         private readonly CaseStudyCatalog $caseStudyCatalog,
         private readonly EntityManagerInterface $entityManager,
+        private readonly ServiceInquiryRepository $inquiryRepository,
         private readonly ValidatorInterface $validator,
         private readonly InquiryMailer $inquiryMailer,
+        private readonly InquirySpamGuard $spamGuard,
         #[Target('services_inquiry.limiter')]
         private readonly RateLimiterFactoryInterface $servicesInquiryLimiter,
     ) {
@@ -49,7 +53,7 @@ final class ServicesController extends AbstractController
                 $routeParams['servicio'] = 'pasantias';
             }
 
-            if ('' !== trim((string) $request->request->get('website_url'))) {
+            if ($this->spamGuard->isHoneypotTriggered($request) || $this->spamGuard->isChallengeFailed($request)) {
                 return $this->redirectToRoute('app_services', $routeParams);
             }
 
@@ -87,27 +91,39 @@ final class ServicesController extends AbstractController
                 return $this->redirectToRoute('app_services', $routeParams);
             }
 
+            if ($this->spamGuard->isSpamContent($inquiry)) {
+                return $this->redirectToRoute('app_services', $routeParams);
+            }
+
+            $successMessage = $isInternship
+                ? '¡Gracias por postular! Hemos recibido tu solicitud de pasantía y revisaremos tu perfil pronto.'
+                : '¡Gracias por escribirnos! Tu solicitud ha sido recibida correctamente. Un arquitecto de soluciones de SoftCorec te responderá en menos de 24 horas.';
+
+            if ($this->inquiryRepository->hasRecentDuplicate($inquiry->getEmail(), $inquiry->getService(), $inquiry->getMessage())) {
+                $this->addFlash('success', $successMessage);
+
+                return $this->redirectToRoute('app_services', $routeParams);
+            }
+
             $this->entityManager->persist($inquiry);
             $this->entityManager->flush();
             $this->inquiryMailer->sendNotification($inquiry);
 
-            $this->addFlash(
-                'success',
-                $isInternship
-                    ? '¡Gracias por postular! Hemos recibido tu solicitud de pasantía y revisaremos tu perfil pronto.'
-                    : '¡Gracias por escribirnos! Tu solicitud ha sido recibida correctamente. Un arquitecto de soluciones de SoftCorec te responderá en menos de 24 horas.'
-            );
+            $this->addFlash('success', $successMessage);
 
             return $this->redirectToRoute('app_services', $routeParams);
         }
 
         $activeProjects = $this->projectRepository->findActiveOrdered();
+        $formTs = time();
         $params = [
             'services_config' => $this->pageConfigRepository->findCurrent(),
             'catalog_items' => $this->catalogRepository->findActiveOrdered(),
             'workflow_steps' => $this->workflowRepository->findActiveOrdered(),
             'service_landings' => $this->serviceLandingCatalog->all(),
             'case_studies' => $this->caseStudyCatalog->all(),
+            'form_ts' => $formTs,
+            'form_sig' => $this->spamGuard->signTimestamp($formTs),
         ];
 
         if ([] !== $activeProjects) {

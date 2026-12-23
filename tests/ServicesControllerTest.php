@@ -229,6 +229,84 @@ final class ServicesControllerTest extends WebTestCase
         $em->flush();
     }
 
+    public function testDuplicateSubmissionDoesNotPersistOrResend(): void
+    {
+        $client = static::createClient([], ['REMOTE_ADDR' => '10.0.4.'.random_int(1, 254)]);
+        $crawler = $client->request('GET', '/servicios?servicio=pasantias');
+        $this->assertResponseIsSuccessful();
+
+        $token = (string) $crawler->filter('#servicesInquiryForm input[name="_token"]')->attr('value');
+        $email = 'duplicado-pasantia-test@utmachala.edu.ec';
+        $payload = [
+            '_token' => $token,
+            'name' => 'Evelyn Test',
+            'email' => $email,
+            'company' => 'UTMACH',
+            'service' => 'pasantias',
+            'portfolio_url' => 'https://github.com/evelyntest',
+            'availability' => '20 h/semana · Remota',
+            'message' => 'Postulación de prueba para verificar deduplicación.',
+        ];
+
+        $client->request('POST', '/servicios', $payload);
+        $this->assertResponseRedirects('/servicios?servicio=pasantias#formulario-contacto');
+        $client->followRedirect();
+        $this->assertSelectorExists('.alert-success');
+
+        // Segundo envío idéntico inmediato (simula doble/triple clic)
+        $client->request('POST', '/servicios', $payload);
+        $this->assertResponseRedirects('/servicios?servicio=pasantias#formulario-contacto');
+        $client->followRedirect();
+        $this->assertSelectorExists('.alert-success');
+
+        $container = static::getContainer();
+        /** @var ServiceInquiryRepository $repo */
+        $repo = $container->get(ServiceInquiryRepository::class);
+        /** @var EntityManagerInterface $em */
+        $em = $container->get(EntityManagerInterface::class);
+
+        $savedList = $repo->findBy(['email' => $email]);
+        $this->assertCount(1, $savedList);
+
+        foreach ($savedList as $saved) {
+            $em->remove($saved);
+        }
+        $em->flush();
+    }
+
+    public function testSpamContentAndSecondHoneypotBlockSubmission(): void
+    {
+        $client = static::createClient([], ['REMOTE_ADDR' => '10.0.5.'.random_int(1, 254)]);
+        $crawler = $client->request('GET', '/servicios');
+        $token = (string) $crawler->filter('#servicesInquiryForm input[name="_token"]')->attr('value');
+
+        // 1. Segundo honeypot (fax_number)
+        $client->request('POST', '/servicios', [
+            '_token' => $token,
+            'fax_number' => '555-0199',
+            'name' => 'Bot Fax',
+            'email' => 'bot-fax-test@spam.com',
+            'service' => 'software',
+            'message' => 'Mensaje automatizado.',
+        ]);
+        $this->assertResponseRedirects('/servicios#formulario-contacto');
+
+        // 2. Contenido spam con enlace de Telegram en el mensaje
+        $client->request('POST', '/servicios', [
+            '_token' => $token,
+            'name' => 'Telegram Darymarket',
+            'email' => 'bot-tg-test@spam.com',
+            'service' => 'software',
+            'message' => 'Contactanos en t.me/darymarket para ofertas.',
+        ]);
+        $this->assertResponseRedirects('/servicios#formulario-contacto');
+
+        /** @var ServiceInquiryRepository $repo */
+        $repo = static::getContainer()->get(ServiceInquiryRepository::class);
+        $this->assertNull($repo->findOneBy(['email' => 'bot-fax-test@spam.com']));
+        $this->assertNull($repo->findOneBy(['email' => 'bot-tg-test@spam.com']));
+    }
+
     public function testServicesSpanishAliasRouteWorks(): void
     {
         $client = static::createClient();

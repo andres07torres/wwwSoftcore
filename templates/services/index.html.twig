@@ -801,9 +801,16 @@
 
                             <form action="{{ path('app_services') }}" method="POST" id="servicesInquiryForm" class="needs-validation" novalidate>
                                 <input type="hidden" name="_token" value="{{ csrf_token('services_inquiry') }}">
+                                <input type="hidden" name="_form_ts" value="{{ form_ts|default('') }}">
+                                <input type="hidden" name="_form_sig" value="{{ form_sig|default('') }}">
+                                <input type="hidden" name="js_guard" id="contact_js_guard" value="">
                                 <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
                                     <label for="contact_website_url">Sitio web</label>
                                     <input type="text" id="contact_website_url" name="website_url" tabindex="-1" autocomplete="off">
+                                </div>
+                                <div class="visually-hidden" aria-hidden="true">
+                                    <label for="contact_fax_number">Fax</label>
+                                    <input type="text" id="contact_fax_number" name="fax_number" tabindex="-1" autocomplete="off">
                                 </div>
                                 <div class="row g-3">
                                     <div class="col-12 col-md-6">
@@ -1044,6 +1051,53 @@
             select.addEventListener('change', function () {
                 applyMode(select.value === 'pasantias');
             });
+
+            const form = document.getElementById('servicesInquiryForm');
+            if (form && form.dataset.submitGuardBound !== '1') {
+                form.dataset.submitGuardBound = '1';
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const jsGuardInput = document.getElementById('contact_js_guard');
+
+                const markHumanInteraction = function () {
+                    if (jsGuardInput) {
+                        jsGuardInput.value = 'verified';
+                    }
+                };
+                form.addEventListener('focusin', markHumanInteraction, { once: true });
+                form.addEventListener('pointerdown', markHumanInteraction, { once: true });
+
+                const lockSubmit = function (event) {
+                    markHumanInteraction();
+                    if (form.dataset.submitting === '1') {
+                        event.preventDefault();
+                        event.stopImmediatePropagation();
+                        return;
+                    }
+                    form.dataset.submitting = '1';
+                    if (submitBtn) {
+                        if (!submitBtn.dataset.originalLabel && submitLabel) {
+                            submitBtn.dataset.originalLabel = submitLabel.textContent;
+                        }
+                        submitBtn.disabled = true;
+                        submitBtn.setAttribute('aria-busy', 'true');
+                        if (submitLabel) {
+                            submitLabel.textContent = 'Enviando...';
+                        }
+                    }
+                };
+
+                form.addEventListener('submit', lockSubmit);
+                form.addEventListener('turbo:submit-end', function () {
+                    delete form.dataset.submitting;
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.removeAttribute('aria-busy');
+                        if (submitLabel && submitBtn.dataset.originalLabel) {
+                            submitLabel.textContent = submitBtn.dataset.originalLabel;
+                        }
+                    }
+                });
+            }
         }
 
         document.addEventListener('DOMContentLoaded', initServicesInternshipMode);

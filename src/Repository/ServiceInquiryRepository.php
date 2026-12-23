@@ -60,4 +60,24 @@ class ServiceInquiryRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    public function hasRecentDuplicate(string $email, string $service, string $message, int $windowSeconds = 120): bool
+    {
+        $since = new \DateTimeImmutable(sprintf('-%d seconds', $windowSeconds));
+
+        $count = (int) $this->createQueryBuilder('i')
+            ->select('COUNT(i.id)')
+            ->where('LOWER(i.email) = LOWER(:email)')
+            ->andWhere('i.service = :service')
+            ->andWhere('i.message = :message')
+            ->andWhere('i.createdAt >= :since')
+            ->setParameter('email', $email)
+            ->setParameter('service', $service)
+            ->setParameter('message', $message)
+            ->setParameter('since', $since)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $count > 0;
+    }
 }
