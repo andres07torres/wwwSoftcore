@@ -76,11 +76,11 @@ final class InquiryMailerTest extends TestCase
         $this->assertInstanceOf(TemplatedEmail::class, $notification);
         $this->assertInstanceOf(TemplatedEmail::class, $confirmation);
 
-        $this->assertSame('softcore.ec@gmail.com', $notification->getFrom()[0]->getAddress());
+        $this->assertSame('rrhh@softcorec.com', $notification->getFrom()[0]->getAddress());
         $this->assertSame('rrhh@softcorec.com', $notification->getTo()[0]->getAddress());
         $this->assertSame('postulante@utmachala.edu.ec', $notification->getReplyTo()[0]->getAddress());
 
-        $this->assertSame('softcore.ec@gmail.com', $confirmation->getFrom()[0]->getAddress());
+        $this->assertSame('rrhh@softcorec.com', $confirmation->getFrom()[0]->getAddress());
         $this->assertSame('postulante@utmachala.edu.ec', $confirmation->getTo()[0]->getAddress());
         $this->assertSame('rrhh@softcorec.com', $confirmation->getReplyTo()[0]->getAddress());
     }

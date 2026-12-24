@@ -357,6 +357,11 @@ body {
     box-shadow: 0 6px 16px rgba(24, 119, 242, 0.35);
 }
 
+.btn-gmail:hover {
+    background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+    box-shadow: 0 6px 16px rgba(234, 67, 53, 0.35);
+}
+
 /* Jerarquía visual en cabecera */
 @media (min-width: 992px) {
     .main-header .navbar-actions {

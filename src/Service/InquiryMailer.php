@@ -35,7 +35,7 @@ final readonly class InquiryMailer
         $logoPath = $this->projectDir.'/public/images/softcore-logo-1024.png';
 
         $email = (new TemplatedEmail())
-            ->from(new Address($this->notificationEmail, 'SoftCorec Web'))
+            ->from(new Address($targetEmail, $isInternship ? 'SoftCorec RRHH' : 'SoftCorec Web'))
             ->to($targetEmail)
             ->replyTo(new Address($inquiry->getEmail(), $inquiry->getName()))
             ->subject($subject)
@@ -52,7 +52,7 @@ final readonly class InquiryMailer
             $this->mailer->send($email);
 
             $confirmation = (new TemplatedEmail())
-                ->from(new Address($this->notificationEmail, 'SoftCorec'))
+                ->from(new Address($targetEmail, $isInternship ? 'SoftCorec RRHH' : 'SoftCorec'))
                 ->to(new Address($inquiry->getEmail(), $inquiry->getName()))
                 ->replyTo($targetEmail)
                 ->subject($isInternship
