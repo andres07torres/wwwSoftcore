@@ -17,6 +17,8 @@ final readonly class InquiryMailer
         private LoggerInterface $logger,
         #[Autowire('%app.contact_notification_email%')]
         private string $notificationEmail,
+        #[Autowire('%app.rrhh_notification_email%')]
+        private string $rrhhEmail,
         #[Autowire('%kernel.project_dir%')]
         private string $projectDir,
     ) {
@@ -25,6 +27,7 @@ final readonly class InquiryMailer
     public function sendNotification(ServiceInquiry $inquiry): void
     {
         $isInternship = $inquiry->isInternship();
+        $targetEmail = $isInternship ? $this->rrhhEmail : $this->notificationEmail;
         $subject = $isInternship
             ? sprintf('[SoftCorec] Nueva postulación a pasantías: %s', $inquiry->getName())
             : sprintf('[SoftCorec] Nueva solicitud (%s): %s', $inquiry->getServiceLabel(), $inquiry->getName());
@@ -33,7 +36,7 @@ final readonly class InquiryMailer
 
         $email = (new TemplatedEmail())
             ->from(new Address($this->notificationEmail, 'SoftCorec Web'))
-            ->to($this->notificationEmail)
+            ->to($targetEmail)
             ->replyTo(new Address($inquiry->getEmail(), $inquiry->getName()))
             ->subject($subject)
             ->htmlTemplate('emails/inquiry_notification.html.twig')
@@ -51,7 +54,7 @@ final readonly class InquiryMailer
             $confirmation = (new TemplatedEmail())
                 ->from(new Address($this->notificationEmail, 'SoftCorec'))
                 ->to(new Address($inquiry->getEmail(), $inquiry->getName()))
-                ->replyTo($this->notificationEmail)
+                ->replyTo($targetEmail)
                 ->subject($isInternship
                     ? 'Recibimos tu postulación a pasantías | SoftCorec'
                     : 'Recibimos tu solicitud de asesoría | SoftCorec')

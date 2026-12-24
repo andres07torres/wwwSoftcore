@@ -9,6 +9,8 @@
 parameters:
     app.default_contact_email: 'softcore.ec@gmail.com'
     app.contact_notification_email: '%env(default:app.default_contact_email:CONTACT_NOTIFICATION_EMAIL)%'
+    app.default_rrhh_email: 'rrhh@softcorec.com'
+    app.rrhh_notification_email: '%env(default:app.default_rrhh_email:RRHH_NOTIFICATION_EMAIL)%'
 
 services:
     # default configuration for services in *this* file
